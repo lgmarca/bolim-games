@@ -58,7 +58,7 @@ T = {
     ("Anúncios e outras empresas", ["Esta versão não tem anúncios, ferramentas de análise nem código de outras empresas que receba seus dados. Não vendemos nem compartilhamos dados. Se isso mudar, esta política muda antes."]),
   ]),
   "p_tg": ("O TidyGO! não tem cadastro, não rastreia você e não coleta seus dados pessoais. O que você faz no jogo fica no seu iPhone.", [
-    ("O que fica no aparelho", ["Partida em andamento, fases concluídas e ajustes. Servem só para o jogo continuar de onde você parou."]),
+    ("O que fica no aparelho", ["Partida em andamento, fases concluídas e ajustes, para o jogo continuar de onde você parou. O jogo também conta, por fase, algumas ações da partida. Nada disso é enviado para nós."]),
     ("Permissões", ["O jogo não pede acesso a câmera, microfone, fotos, contatos nem localização."]),
     ("Salvar com conta", ["Os botões do Game Center e do Google ainda não funcionam, e nada é enviado a eles. Quando funcionarem, o uso será opcional e esta política mudará antes."]),
     ("Compras, anúncios e outras empresas", ["Esta versão não vende nada e não tem anúncios de verdade, ferramentas de análise nem código de outras empresas que receba seus dados. Não vendemos nem compartilhamos dados. Se isso mudar, esta política muda antes."]),
@@ -110,7 +110,7 @@ T = {
     ("Ads and other companies", ["This version has no ads, no analytics tools and no third-party code that receives your data. We do not sell or share data. If that changes, this policy will change first."]),
   ]),
   "p_tg": ("TidyGO! has no sign-up, does not track you and does not collect your personal data. What you do in the game stays on your iPhone.", [
-    ("What stays on the device", ["Your current game, finished levels and settings. They are used only so the game can continue where you left off."]),
+    ("What stays on the device", ["Your current game, finished levels and settings, so the game can continue where you left off. The game also counts some in-game actions for each level. None of this is sent to us."]),
     ("Permissions", ["The game does not ask for access to the camera, microphone, photos, contacts or location."]),
     ("Saving with an account", ["The Game Center and Google buttons do not work yet, and nothing is sent to them. When they do, using them will be optional and this policy will change first."]),
     ("Purchases, ads and other companies", ["This version sells nothing and has no real ads, no analytics tools and no third-party code that receives your data. We do not sell or share data. If that changes, this policy will change first."]),
@@ -162,7 +162,7 @@ T = {
     ("Anuncios y otras empresas", ["Esta versión no tiene anuncios, herramientas de analítica ni código de otras empresas que reciba tus datos. No vendemos ni compartimos datos. Si eso cambia, esta política cambiará antes."]),
   ]),
   "p_tg": ("TidyGO! no tiene registro, no te rastrea y no recopila tus datos personales. Lo que haces en el juego se queda en tu iPhone.", [
-    ("Lo que queda en el dispositivo", ["Partida en curso, niveles terminados y ajustes. Solo sirven para que el juego siga donde lo dejaste."]),
+    ("Lo que queda en el dispositivo", ["Partida en curso, niveles terminados y ajustes, para que el juego siga donde lo dejaste. El juego también cuenta, por nivel, algunas acciones de la partida. Nada de esto se nos envía."]),
     ("Permisos", ["El juego no pide acceso a la cámara, el micrófono, las fotos, los contactos ni la ubicación."]),
     ("Guardar con una cuenta", ["Los botones de Game Center y de Google todavía no funcionan, y no se les envía nada. Cuando funcionen, su uso será opcional y esta política cambiará antes."]),
     ("Compras, anuncios y otras empresas", ["Esta versión no vende nada y no tiene anuncios reales, herramientas de analítica ni código de otras empresas que reciba tus datos. No vendemos ni compartimos datos. Si eso cambia, esta política cambiará antes."]),
