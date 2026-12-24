@@ -1,5 +1,5 @@
 # © 2026 Bolim Games. Monta as 12 páginas (pt na raiz, en/ e es/). Uso: python -I gerar.py
-# Os textos ficam só aqui. Depois de mudar um texto, rodar e conferir no navegador.
+# Os textos ficam só aqui; o movimento da página inicial fica em movimento.js, doces.js e inicio.css. Depois de mudar um texto, rodar e conferir no navegador.
 import os
 from html import escape
 from PIL import Image
@@ -20,13 +20,25 @@ COISAS = [
     ("bota", 93, 55, 4.8, 8, None, None), ("rosquinha", 91, 86, 5.2, -12, None, None), ("amora", 5, 88, 4.2, -6, None, None),
 ]
 
+# Trilha do fio rosa medida na arte do mapa: posição de 0 a 1 na largura, a cada 50 px de altura.
+FIO = "[0.421,0.3941,0.3626,0.3602,0.3656,0.3716,0.3963,0.4248,0.4807,0.5153,0.5429,0.549,0.5599,0.5618,0.5417,0.5185,0.4786,0.4627,0.4541,0.4476,0.4387,0.4426,0.4685,0.4906,0.5146,0.5222,0.5409,0.536,0.5251,0.5187,0.5159,0.5159,0.5126,0.5077,0.4973,0.4873,0.4765,0.4732,0.4699,0.4736,0.4888,0.5058,0.5383,0.5614,0.5926,0.6084,0.6197,0.6172,0.601,0.5803,0.5486,0.5255,0.4968,0.4864,0.4797,0.4831,0.4955,0.5058,0.524,0.5366,0.5487,0.5489,0.5493,0.5471,0.5411,0.5381,0.5284,0.5188,0.5064,0.4961,0.4726,0.4533,0.4286,0.4172,0.4057,0.4044,0.4229,0.4449,0.4891,0.5213,0.5644,0.5886,0.6095,0.6119,0.5963,0.5795,0.5487,0.5268,0.501,0.4912,0.4899,0.4956,0.5147,0.5308,0.557,0.5721,0.5918,0.6021,0.6126,0.6166,0.624,0.6281,0.6319,0.6345,0.6341,0.631,0.6299,0.6264,0.6209,0.6174,0.6013,0.5837,0.549,0.5134,0.446,0.3996,0.3277,0.2867,0.2521,0.2341,0.2682,0.3117,0.3853,0.4384,0.5174,0.573,0.6023,0.5877,0.5558]"
+
 T = {
 "pt": {
   "jogos": "Jogos", "suporte": "Suporte", "priv": "Privacidade", "pula": "Ir para o conteúdo", "idioma": "Idioma",
   "titulo": "Bolim Games: jogos para iPhone", "desc": "Cotton Rush e TidyGO!, os jogos da Bolim Games para iPhone. Suporte e política de privacidade.",
   "abre": "Dois jogos para iPhone: um cheio de doces, outro cheio de bagunça.",
   "breve": "Em breve para iPhone.",
-  "cr": "Tilo achou um fio cor-de-rosa e quer saber onde ele termina. Troque os doces de lugar, junte três iguais e abra caminho por 1.000 fases em 100 capítulos.",
+  "cr": "Tilo achou um fio cor-de-rosa e quer saber onde ele termina. Troque os doces de lugar, junte três iguais e abra caminho.",
+  "siga": ["Siga o", "fio rosa"],
+  "vez_h": "Sua vez",
+  "vez_p": "Arraste um doce para o lado e junte três iguais.",
+  "pontos": "pontos",
+  "fases": "fases em 100 capítulos",
+  "caixas": ["Bolas", "Frutas", "Sapatos"],
+  "ligar": "Ligar movimento",
+  "pausar": "Parar movimento",
+  "alt_tab": "Tabuleiro de doces para jogar. Use as setas para andar, Enter para pegar um doce e uma seta para trocar.",
   "tg": "Tem coisa espalhada pela casa toda. Ache as peças que combinam, encha as caixas e deixe cada lugar em ordem, da garagem à piscina.",
   "alt_cr": ["Mapa do Farol de Açúcar, perto da fase 500", "Tabuleiro da fase 60 com doces e gelos", "Mapa das Grutas de Amora, perto da fase 55"],
   "alt_tg": ["Fase da Garagem com ferramentas e tintas espalhadas", "Fase da Piscina com boias e toalhas espalhadas", "Fase da Cozinha com panelas e frutas espalhadas", "Fase da Cafeteria com pães e louças espalhados"],
@@ -67,7 +79,7 @@ T = {
     ("Backup do iPhone", ["Se você usa o Backup do iCloud ou faz backup no computador, a cópia pode incluir os dados do jogo. Ela fica na sua conta Apple ou no seu computador, e nós não temos acesso."]),
     ("Por quanto tempo, e como apagar", ["Os dados ficam no aparelho até você apagar. No jogo, use Ajustes e depois Apagar meus dados, ou apague o app. Cópias em backups precisam ser apagadas onde estiverem."]),
     ("Quando você escreve para nós", ["Se você mandar um e-mail, recebemos seu endereço e o que você escrever. Usamos só para responder e resolver o assunto. Para apagar a conversa, é só pedir pelo mesmo e-mail."]),
-    ("Este site", ["Este site não usa cookies nem ferramentas de análise. Ele fica hospedado no GitHub Pages, e o GitHub registra o endereço IP de quem visita, por segurança."]),
+    ("Este site", ["Este site não usa cookies nem ferramentas de análise. Se você ligar ou parar o movimento da página inicial, só essa escolha fica guardada no seu navegador. Ele fica hospedado no GitHub Pages, e o GitHub registra o endereço IP de quem visita, por segurança."]),
     ("Crianças", ["O jogo não pede nome, idade, foto, contato nem localização, e não tem conversa entre jogadores. Responsáveis podem escrever para nós com qualquer dúvida."]),
     ("Seus direitos e mudanças", ["Você pode perguntar sobre seus dados ou pedir que sejam apagados pelo e-mail abaixo. Quando esta política mudar, a versão nova fica nesta página, com a data no topo."]),
   ],
@@ -78,7 +90,16 @@ T = {
   "titulo": "Bolim Games: games for iPhone", "desc": "Cotton Rush and TidyGO!, the Bolim Games titles for iPhone. Support and privacy policy.",
   "abre": "Two games for iPhone: one full of sweets, one full of mess.",
   "breve": "Coming soon for iPhone.",
-  "cr": "Tilo found a pink thread and wants to know where it ends. Swap the sweets, match three alike and clear a path through 1,000 levels in 100 chapters.",
+  "cr": "Tilo found a pink thread and wants to know where it ends. Swap the sweets, match three alike and clear a path.",
+  "siga": ["Follow the", "pink thread"],
+  "vez_h": "Your turn",
+  "vez_p": "Drag a sweet sideways or up and down to match three.",
+  "pontos": "points",
+  "fases": "levels in 100 chapters",
+  "caixas": ["Balls", "Fruit", "Shoes"],
+  "ligar": "Turn on motion",
+  "pausar": "Stop motion",
+  "alt_tab": "Playable sweets board. Use the arrow keys to move, Enter to pick up a sweet and an arrow to swap it.",
   "tg": "There are things scattered all over the place. Find the pieces that go together, fill the boxes and tidy every room, from the garage to the pool.",
   "alt_cr": ["Sugar lighthouse map near level 500", "Level 60 board with sweets and ice", "Blackberry caves map near level 55"],
   "alt_tg": ["Garage level with tools and paint scattered around", "Pool level with floats and towels scattered around", "Kitchen level with pans and fruit scattered around", "Café level with bread and crockery scattered around"],
@@ -119,7 +140,7 @@ T = {
     ("iPhone backup", ["If you use iCloud Backup or back up to a computer, the copy may include the game's data. It stays in your Apple account or on your computer, and we have no access to it."]),
     ("How long, and how to delete", ["Data stays on the device until you delete it. In the game, use Settings, then Delete my data, or delete the app. Copies in backups must be deleted where they are stored."]),
     ("When you write to us", ["If you send us an email, we receive your address and what you write. We use it only to reply and sort out the matter. To have the conversation deleted, just ask at the same address."]),
-    ("This website", ["This website uses no cookies or analytics tools. It is hosted on GitHub Pages, and GitHub logs visitors' IP addresses for security."]),
+    ("This website", ["This website uses no cookies or analytics tools. If you turn motion on or off on the home page, only that choice is saved in your browser. It is hosted on GitHub Pages, and GitHub logs visitors' IP addresses for security."]),
     ("Children", ["The game does not ask for name, age, photo, contacts or location, and players cannot chat. Parents and guardians can write to us with any question."]),
     ("Your rights and changes", ["You can ask about your data or request its deletion at the email below. When this policy changes, the new version will be on this page, with the date at the top."]),
   ],
@@ -130,7 +151,16 @@ T = {
   "titulo": "Bolim Games: juegos para iPhone", "desc": "Cotton Rush y TidyGO!, los juegos de Bolim Games para iPhone. Soporte y política de privacidad.",
   "abre": "Dos juegos para iPhone: uno lleno de dulces, otro lleno de desorden.",
   "breve": "Muy pronto para iPhone.",
-  "cr": "Tilo encontró un hilo rosa y quiere saber dónde termina. Cambia los dulces de lugar, junta tres iguales y ábrete camino por 1.000 niveles en 100 capítulos.",
+  "cr": "Tilo encontró un hilo rosa y quiere saber dónde termina. Cambia los dulces de lugar, junta tres iguales y ábrete camino.",
+  "siga": ["Sigue el", "hilo rosa"],
+  "vez_h": "Te toca",
+  "vez_p": "Arrastra un dulce hacia un lado y junta tres iguales.",
+  "pontos": "puntos",
+  "fases": "niveles en 100 capítulos",
+  "caixas": ["Pelotas", "Frutas", "Zapatos"],
+  "ligar": "Activar movimiento",
+  "pausar": "Parar movimiento",
+  "alt_tab": "Tablero de dulces para jugar. Usa las flechas para moverte, Enter para tomar un dulce y una flecha para cambiarlo.",
   "tg": "Hay cosas tiradas por toda la casa. Encuentra las piezas que van juntas, llena las cajas y ordena cada lugar, del garaje a la piscina.",
   "alt_cr": ["Mapa del faro de azúcar, cerca del nivel 500", "Tablero del nivel 60 con dulces y hielo", "Mapa de las grutas de mora, cerca del nivel 55"],
   "alt_tg": ["Nivel del garaje con herramientas y pinturas por todas partes", "Nivel de la piscina con flotadores y toallas por todas partes", "Nivel de la cocina con ollas y frutas por todas partes", "Nivel de la cafetería con panes y vajilla por todas partes"],
@@ -171,7 +201,7 @@ T = {
     ("Copia de seguridad del iPhone", ["Si usas la copia en iCloud o en un ordenador, puede incluir los datos del juego. Queda en tu cuenta de Apple o en tu ordenador, y nosotros no tenemos acceso."]),
     ("Cuánto tiempo y cómo borrar", ["Los datos quedan en el dispositivo hasta que los borres. En el juego, usa la opción de Ajustes para borrar tus datos, o borra la app. Las copias de seguridad deben borrarse donde estén."]),
     ("Cuando nos escribes", ["Si nos envías un correo, recibimos tu dirección y lo que escribas. Lo usamos solo para responder y resolver el asunto. Para borrar la conversación, pídelo en el mismo correo."]),
-    ("Este sitio", ["Este sitio no usa cookies ni herramientas de analítica. Está alojado en GitHub Pages, y GitHub registra la dirección IP de quien lo visita, por seguridad."]),
+    ("Este sitio", ["Este sitio no usa cookies ni herramientas de analítica. Si activas o paras el movimiento de la página de inicio, solo esa elección se guarda en tu navegador. Está alojado en GitHub Pages, y GitHub registra la dirección IP de quien lo visita, por seguridad."]),
     ("Niños", ["El juego no pide nombre, edad, foto, contactos ni ubicación, y no hay chat entre jugadores. Los responsables pueden escribirnos con cualquier duda."]),
     ("Tus derechos y cambios", ["Puedes preguntar por tus datos o pedir que se borren en el correo de abajo. Cuando esta política cambie, la nueva versión estará en esta página, con la fecha arriba."]),
   ],
@@ -189,6 +219,7 @@ def mail(t):
 
 
 def moldura(l, pag, titulo, corpo, r):
+    cabeca = CABECA.format(r=r) if pag == "index" else ""
     t = T[l]
     pasta = lambda k: r + ("" if k == "pt" else k + "/")
     idi = "".join(f'<a href="{pasta(k)}{pag}.html" lang="{k}" hreflang="{k}" title="{NOME[k]}"{" aria-current=true" if k == l else ""}>{k.upper()}</a>' for k in T)
@@ -203,7 +234,7 @@ def moldura(l, pag, titulo, corpo, r):
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="{r}img/cr-icone.webp" type="image/webp">
 {alt}
-<link rel="stylesheet" href="{r}estilo.css">
+<link rel="stylesheet" href="{r}estilo.css">{cabeca}
 </head>
 <body>
 <a class="pula" href="#conteudo">{t['pula']}</a>
@@ -227,44 +258,79 @@ def moldura(l, pag, titulo, corpo, r):
 """
 
 
+# Decide o movimento antes de desenhar: escolha salva da pessoa ou, sem ela, o que o aparelho pede.
+CABECA = """
+<link rel="stylesheet" href="{r}inicio.css">
+<script>(function(d){{var m;try{{m=localStorage.getItem("mov")}}catch(e){{}}d.dataset.mov=m||(matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on")}})(document.documentElement)</script>"""
+
+
 def inicio(l, r):
     t = T[l]
     coisas = ""
     for n, x, y, w, g, mx, my in COISAS:
         cel = f"--mx:{mx}%;--my:{my}%;" if mx else ""
-        coisas += img(r, "o-" + n, "", f'class="coisa{"" if mx else " so-largo"}" draggable="false" style="--x:{x}%;--y:{y}%;--w:{w};--r:{g}deg;{cel}"') + "\n"
+        coisas += img(r, "o-" + n, "", f'class="coisa{"" if mx else " so-largo"}" draggable="false" style="--x:{x}%;--y:{y}%;--r:{g}deg;{cel}"') + "\n"
+    i = iter(range(20))
+    titulo = "".join(f'<span class="linha" aria-hidden="true">{"".join(f'<span class="letra" style="--i:{next(i)}">{c}</span>' for c in p)}</span>' for p in ("Bolim", "Games"))
+    corda = '<path class="corda" d="M0 46H4000"/><path class="volta" d="M0 46H4000"/>'
+    mapa = "".join(img(r, f"mapa-{k}", "", f'srcset="{r}img/mapa-{k}-720.webp 720w, {r}img/mapa-{k}.webp 1179w" sizes="100vw" decoding="async"') for k in range(3))
+    chuva = "".join(img(r, "p-" + n, "", f'data-k="{k}" style="left:{x}%;width:{w}vmin;{f"filter:blur({b}px)" if b else ""}"') for n, x, w, k, b in (("coracao", 6, 16, 1, 0), ("gomo", 82, 26, 1.6, 3), ("suspiro", 24, 13, .9, 0), ("laco", 90, 17, 1.1, 0), ("amora", -6, 30, 1.8, 4), ("caramelo", 70, 13, .9, 0), ("coracao", 86, 22, 1.4, 2)))
+    pecas = "".join(img(r, "p-" + n, "") for n in ("coracao", "gomo", "suspiro", "amora", "laco", "caramelo"))
+    # 10 peças por caixa: 7 modelos e 3 repetidos, alternando as caixas. Ficam de fora os que já aparecem na abertura.
+    tipos = (("bola", (1, 2, 3, 4, 5, 7, 8)), ("fruta", (1, 2, 3, 4, 5, 6, 7)), ("sapato", (1, 2, 3, 4, 6, 7, 8)))
+    itens = "".join(img(r, f"t-{n}-{m[k % 7]}", "", f'class="item" data-c="{c}"') for k in range(10) for c, (n, m) in enumerate(tipos))
+    caixa = img(r, "t-caixa", "")
     tl = "pt" if l == "pt" else "en"  # o TidyGO! ainda não tem espanhol
     telas = lambda ns, alts: "".join(f"<li>{img(r, n, a, 'loading=lazy decoding=async')}</li>" for n, a in zip(ns, alts))
     atalhos = lambda p: f'<div class="atalhos"><a class="botao" href="suporte.html#{p}">{t["suporte"]}</a><a class="botao claro" href="privacidade-{p}.html">{t["priv"]}</a></div>'
     return f"""<section class="abre">
-{coisas}<div class="texto"><h1>Bolim<br>Games</h1><p>{t['abre']}</p></div>
+<div><h1 aria-label="Bolim Games">{titulo}</h1><p>{t['abre']}</p></div>
+{coisas}<svg class="fio-chao" aria-hidden="true">{corda}</svg>
 </section>
-<section class="jogo cr" id="jogos">
-<div class="dentro">
-<div class="fala">
-<h2>{img(r, 'cr-logo', 'Cotton Rush')}</h2>
-<p>{t['cr']}</p>
-<p class="breve">{t['breve']}</p>
+<section class="cena cr">
+<span class="ancora" id="jogos"></span>
+<div class="palco">
+<div class="frase" aria-hidden="true"><span>{t['siga'][0]}</span><span>{t['siga'][1]}</span></div>
+<div class="mundo"><div class="mapa" data-fio="{FIO}">{mapa}{img(r, 'cr-tilo', t['tilo'], 'class="anda"')}</div><div class="chuva" aria-hidden="true">{chuva}</div></div>
+<div class="placa"><h2>{img(r, 'cr-logo', 'Cotton Rush')}</h2><p>{t['cr']}</p><p class="breve">{t['breve']}</p></div>
+<div class="placa dir numeros"><b data-conta>{'1,000' if l == 'en' else '1.000'}</b> {t['fases']}</div>
+<div class="vez"><h3>{t['vez_h']}</h3><p>{t['vez_p']}</p><p class="pontos"><b>0</b> {t['pontos']}</p></div>
+<canvas class="tabuleiro" tabindex="0" role="application" aria-label="{t['alt_tab']}"></canvas>
+<div class="pecas" aria-hidden="true">{pecas}</div>
+</div>
+</section>
+<section class="leque cr">
+<ul>{telas([f'cr-{k}-{l}' for k in ('003', '071', '002')], t['alt_cr'])}</ul>
 {atalhos('cotton-rush')}
-{img(r, 'cr-tilo', t['tilo'], 'class="tilo" loading="lazy"')}
-</div>
-<ul class="telas">{telas([f'cr-{k}-{l}' for k in ('003', '071', '002')], t['alt_cr'])}</ul>
+</section>
+<section class="cena tg">
+<span class="ancora" id="tidygo"></span>
+<div class="palco">
+<div class="caixas tras" aria-hidden="true">{f'<div class="atras">{caixa}</div>' * 3}</div>
+<div class="fim"><h2>{img(r, 'tg-logo', 'TidyGO!')}</h2><p>{t['tg']}</p><p class="breve">{t['breve']}</p></div>
+<div aria-hidden="true">{itens}</div>
+<div class="caixas frente" aria-hidden="true">{''.join(f'<div class="caixa">{caixa}<p>{n}<b>0/10</b></p></div>' for n in t['caixas'])}</div>
+<canvas class="festa" aria-hidden="true"></canvas>
 </div>
 </section>
-<section class="jogo tg" id="tidygo">
-<div class="fala">
-<h2>{img(r, 'tg-logo', 'TidyGO!')}</h2>
-<p>{t['tg']}</p>
-<p class="breve">{t['breve']}</p>
+<section class="fita tg">
+<ul>{telas([f'tg-{k}-{tl}' for k in ('garagem', 'piscina', 'cozinha', 'cafeteria')], t['alt_tg'])}</ul>
 {atalhos('tidygo')}
-</div>
-<ul class="telas">{telas([f'tg-{k}-{tl}' for k in ('garagem', 'piscina', 'cozinha', 'cafeteria')], t['alt_tg'])}</ul>
 </section>
 <section class="ajuda">
 <h2>{t['ajuda_h']}</h2>
-<div><p>{t['ajuda_p']}</p>{mail(t)}<div class="atalhos" style="--fundo:var(--verde)"><a class="botao" href="suporte.html">{t['ver_sup']}</a></div></div>
+<p>{t['ajuda_p']}</p>
+<svg class="fio-fim" viewBox="0 0 740 190" aria-hidden="true"><defs><mask id="revela"><path class="traco" pathLength="1" d="{FIM}" fill="none" stroke="#fff" stroke-width="22"/></mask></defs><g mask="url(#revela)"><path class="corda" d="{FIM}"/><path class="volta" d="{FIM}"/></g></svg>
+{mail(t)}
+<div class="atalhos" style="--fundo:var(--verde)"><a class="botao" href="suporte.html">{t['ver_sup']}</a></div>
 </section>
-<script src="{r}brinquedos.js" defer></script>"""
+<button class="mov" type="button" hidden><svg class="toca" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.500z"/></svg><svg class="para" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.500v12H3zM9.500 2H13v12H9.500z"/></svg><span class="toca">{t['ligar']}</span><span class="para">{t['pausar']}</span></button>
+<script src="{r}doces.js" defer></script>
+<script src="{r}movimento.js" defer></script>"""
+
+
+# O fio dá uma laçada e termina no e-mail.
+FIM = "M-20 60C130 10 250 150 370 110S470 0 400 20S330 170 480 150S690 40 700 90S560 180 370 178"
 
 
 def suporte(l, r):

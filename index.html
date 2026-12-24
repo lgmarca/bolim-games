@@ -9,6 +9,8 @@
 <link rel="icon" href="img/cr-icone.webp" type="image/webp">
 <link rel="alternate" hreflang="pt" href="index.html"><link rel="alternate" hreflang="en" href="en/index.html"><link rel="alternate" hreflang="es" href="es/index.html">
 <link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="inicio.css">
+<script>(function(d){var m;try{m=localStorage.getItem("mov")}catch(e){}d.dataset.mov=m||(matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on")})(document.documentElement)</script>
 </head>
 <body>
 <a class="pula" href="#conteudo">Ir para o conteúdo</a>
@@ -20,49 +22,64 @@
 </header>
 <main id="conteudo">
 <section class="abre">
-<img src="img/o-algodao.webp" width="135" height="160" alt="" class="coisa" draggable="false" style="--x:11%;--y:25%;--w:5.6;--r:-8deg;--mx:17%;--my:15%;">
-<img src="img/o-pato.webp" width="232" height="253" alt="" class="coisa" draggable="false" style="--x:25%;--y:13%;--w:5.4;--r:6deg;--mx:50%;--my:9%;">
-<img src="img/o-coracao.webp" width="158" height="135" alt="" class="coisa so-largo" draggable="false" style="--x:40%;--y:19%;--w:4.6;--r:-10deg;">
-<img src="img/o-foguete.webp" width="167" height="260" alt="" class="coisa" draggable="false" style="--x:57%;--y:13%;--w:4.2;--r:14deg;--mx:83%;--my:16%;">
-<img src="img/o-bola.webp" width="248" height="249" alt="" class="coisa" draggable="false" style="--x:73%;--y:20%;--w:5.6;--r:0deg;--mx:80%;--my:77%;">
-<img src="img/o-laco.webp" width="158" height="100" alt="" class="coisa so-largo" draggable="false" style="--x:89%;--y:17%;--w:4.4;--r:12deg;">
-<img src="img/o-raposa.webp" width="228" height="260" alt="" class="coisa" draggable="false" style="--x:7%;--y:56%;--w:5.8;--r:-4deg;--mx:15%;--my:80%;">
-<img src="img/o-suspiro.webp" width="160" height="136" alt="" class="coisa" draggable="false" style="--x:18%;--y:81%;--w:4.6;--r:8deg;--mx:14%;--my:31%;">
-<img src="img/o-livro.webp" width="260" height="255" alt="" class="coisa" draggable="false" style="--x:33%;--y:86%;--w:5.4;--r:-6deg;--mx:40%;--my:91%;">
-<img src="img/o-gomo.webp" width="159" height="118" alt="" class="coisa" draggable="false" style="--x:49%;--y:82%;--w:4.4;--r:10deg;--mx:62%;--my:79%;">
-<img src="img/o-chaleira.webp" width="233" height="260" alt="" class="coisa so-largo" draggable="false" style="--x:64%;--y:87%;--w:5.4;--r:4deg;">
-<img src="img/o-morango.webp" width="205" height="248" alt="" class="coisa" draggable="false" style="--x:80%;--y:80%;--w:4.4;--r:12deg;--mx:86%;--my:33%;">
-<img src="img/o-bota.webp" width="203" height="260" alt="" class="coisa so-largo" draggable="false" style="--x:93%;--y:55%;--w:4.8;--r:8deg;">
-<img src="img/o-rosquinha.webp" width="260" height="235" alt="" class="coisa so-largo" draggable="false" style="--x:91%;--y:86%;--w:5.2;--r:-12deg;">
-<img src="img/o-amora.webp" width="159" height="126" alt="" class="coisa so-largo" draggable="false" style="--x:5%;--y:88%;--w:4.2;--r:-6deg;">
-<div class="texto"><h1>Bolim<br>Games</h1><p>Dois jogos para iPhone: um cheio de doces, outro cheio de bagunça.</p></div>
+<div><h1 aria-label="Bolim Games"><span class="linha" aria-hidden="true"><span class="letra" style="--i:0">B</span><span class="letra" style="--i:1">o</span><span class="letra" style="--i:2">l</span><span class="letra" style="--i:3">i</span><span class="letra" style="--i:4">m</span></span><span class="linha" aria-hidden="true"><span class="letra" style="--i:5">G</span><span class="letra" style="--i:6">a</span><span class="letra" style="--i:7">m</span><span class="letra" style="--i:8">e</span><span class="letra" style="--i:9">s</span></span></h1><p>Dois jogos para iPhone: um cheio de doces, outro cheio de bagunça.</p></div>
+<img src="img/o-algodao.webp" width="135" height="160" alt="" class="coisa" draggable="false" style="--x:11%;--y:25%;--r:-8deg;--mx:17%;--my:15%;">
+<img src="img/o-pato.webp" width="232" height="253" alt="" class="coisa" draggable="false" style="--x:25%;--y:13%;--r:6deg;--mx:50%;--my:9%;">
+<img src="img/o-coracao.webp" width="158" height="135" alt="" class="coisa so-largo" draggable="false" style="--x:40%;--y:19%;--r:-10deg;">
+<img src="img/o-foguete.webp" width="167" height="260" alt="" class="coisa" draggable="false" style="--x:57%;--y:13%;--r:14deg;--mx:83%;--my:16%;">
+<img src="img/o-bola.webp" width="248" height="249" alt="" class="coisa" draggable="false" style="--x:73%;--y:20%;--r:0deg;--mx:80%;--my:77%;">
+<img src="img/o-laco.webp" width="158" height="100" alt="" class="coisa so-largo" draggable="false" style="--x:89%;--y:17%;--r:12deg;">
+<img src="img/o-raposa.webp" width="228" height="260" alt="" class="coisa" draggable="false" style="--x:7%;--y:56%;--r:-4deg;--mx:15%;--my:80%;">
+<img src="img/o-suspiro.webp" width="160" height="136" alt="" class="coisa" draggable="false" style="--x:18%;--y:81%;--r:8deg;--mx:14%;--my:31%;">
+<img src="img/o-livro.webp" width="260" height="255" alt="" class="coisa" draggable="false" style="--x:33%;--y:86%;--r:-6deg;--mx:40%;--my:91%;">
+<img src="img/o-gomo.webp" width="159" height="118" alt="" class="coisa" draggable="false" style="--x:49%;--y:82%;--r:10deg;--mx:62%;--my:79%;">
+<img src="img/o-chaleira.webp" width="233" height="260" alt="" class="coisa so-largo" draggable="false" style="--x:64%;--y:87%;--r:4deg;">
+<img src="img/o-morango.webp" width="205" height="248" alt="" class="coisa" draggable="false" style="--x:80%;--y:80%;--r:12deg;--mx:86%;--my:33%;">
+<img src="img/o-bota.webp" width="203" height="260" alt="" class="coisa so-largo" draggable="false" style="--x:93%;--y:55%;--r:8deg;">
+<img src="img/o-rosquinha.webp" width="260" height="235" alt="" class="coisa so-largo" draggable="false" style="--x:91%;--y:86%;--r:-12deg;">
+<img src="img/o-amora.webp" width="159" height="126" alt="" class="coisa so-largo" draggable="false" style="--x:5%;--y:88%;--r:-6deg;">
+<svg class="fio-chao" aria-hidden="true"><path class="corda" d="M0 46H4000"/><path class="volta" d="M0 46H4000"/></svg>
 </section>
-<section class="jogo cr" id="jogos">
-<div class="dentro">
-<div class="fala">
-<h2><img src="img/cr-logo.webp" width="825" height="463" alt="Cotton Rush" ></h2>
-<p>Tilo achou um fio cor-de-rosa e quer saber onde ele termina. Troque os doces de lugar, junte três iguais e abra caminho por 1.000 fases em 100 capítulos.</p>
-<p class="breve">Em breve para iPhone.</p>
+<section class="cena cr">
+<span class="ancora" id="jogos"></span>
+<div class="palco">
+<div class="frase" aria-hidden="true"><span>Siga o</span><span>fio rosa</span></div>
+<div class="mundo"><div class="mapa" data-fio="[0.421,0.3941,0.3626,0.3602,0.3656,0.3716,0.3963,0.4248,0.4807,0.5153,0.5429,0.549,0.5599,0.5618,0.5417,0.5185,0.4786,0.4627,0.4541,0.4476,0.4387,0.4426,0.4685,0.4906,0.5146,0.5222,0.5409,0.536,0.5251,0.5187,0.5159,0.5159,0.5126,0.5077,0.4973,0.4873,0.4765,0.4732,0.4699,0.4736,0.4888,0.5058,0.5383,0.5614,0.5926,0.6084,0.6197,0.6172,0.601,0.5803,0.5486,0.5255,0.4968,0.4864,0.4797,0.4831,0.4955,0.5058,0.524,0.5366,0.5487,0.5489,0.5493,0.5471,0.5411,0.5381,0.5284,0.5188,0.5064,0.4961,0.4726,0.4533,0.4286,0.4172,0.4057,0.4044,0.4229,0.4449,0.4891,0.5213,0.5644,0.5886,0.6095,0.6119,0.5963,0.5795,0.5487,0.5268,0.501,0.4912,0.4899,0.4956,0.5147,0.5308,0.557,0.5721,0.5918,0.6021,0.6126,0.6166,0.624,0.6281,0.6319,0.6345,0.6341,0.631,0.6299,0.6264,0.6209,0.6174,0.6013,0.5837,0.549,0.5134,0.446,0.3996,0.3277,0.2867,0.2521,0.2341,0.2682,0.3117,0.3853,0.4384,0.5174,0.573,0.6023,0.5877,0.5558]"><img src="img/mapa-0.webp" width="1179" height="1400" alt="" srcset="img/mapa-0-720.webp 720w, img/mapa-0.webp 1179w" sizes="100vw" decoding="async"><img src="img/mapa-1.webp" width="1179" height="3600" alt="" srcset="img/mapa-1-720.webp 720w, img/mapa-1.webp 1179w" sizes="100vw" decoding="async"><img src="img/mapa-2.webp" width="1179" height="1400" alt="" srcset="img/mapa-2-720.webp 720w, img/mapa-2.webp 1179w" sizes="100vw" decoding="async"><img src="img/cr-tilo.webp" width="565" height="662" alt="Tilo, o ratinho do Cotton Rush, de lenço verde" class="anda"></div><div class="chuva" aria-hidden="true"><img src="img/p-coracao.webp" width="180" height="180" alt="" data-k="1" style="left:6%;width:16vmin;"><img src="img/p-gomo.webp" width="180" height="180" alt="" data-k="1.6" style="left:82%;width:26vmin;filter:blur(3px)"><img src="img/p-suspiro.webp" width="180" height="180" alt="" data-k="0.9" style="left:24%;width:13vmin;"><img src="img/p-laco.webp" width="180" height="180" alt="" data-k="1.1" style="left:90%;width:17vmin;"><img src="img/p-amora.webp" width="180" height="180" alt="" data-k="1.8" style="left:-6%;width:30vmin;filter:blur(4px)"><img src="img/p-caramelo.webp" width="180" height="180" alt="" data-k="0.9" style="left:70%;width:13vmin;"><img src="img/p-coracao.webp" width="180" height="180" alt="" data-k="1.4" style="left:86%;width:22vmin;filter:blur(2px)"></div></div>
+<div class="placa"><h2><img src="img/cr-logo.webp" width="825" height="463" alt="Cotton Rush" ></h2><p>Tilo achou um fio cor-de-rosa e quer saber onde ele termina. Troque os doces de lugar, junte três iguais e abra caminho.</p><p class="breve">Em breve para iPhone.</p></div>
+<div class="placa dir numeros"><b data-conta>1.000</b> fases em 100 capítulos</div>
+<div class="vez"><h3>Sua vez</h3><p>Arraste um doce para o lado e junte três iguais.</p><p class="pontos"><b>0</b> pontos</p></div>
+<canvas class="tabuleiro" tabindex="0" role="application" aria-label="Tabuleiro de doces para jogar. Use as setas para andar, Enter para pegar um doce e uma seta para trocar."></canvas>
+<div class="pecas" aria-hidden="true"><img src="img/p-coracao.webp" width="180" height="180" alt="" ><img src="img/p-gomo.webp" width="180" height="180" alt="" ><img src="img/p-suspiro.webp" width="180" height="180" alt="" ><img src="img/p-amora.webp" width="180" height="180" alt="" ><img src="img/p-laco.webp" width="180" height="180" alt="" ><img src="img/p-caramelo.webp" width="180" height="180" alt="" ></div>
+</div>
+</section>
+<section class="leque cr">
+<ul><li><img src="img/cr-003-pt.webp" width="560" height="1214" alt="Mapa do Farol de Açúcar, perto da fase 500" loading=lazy decoding=async></li><li><img src="img/cr-071-pt.webp" width="560" height="1214" alt="Tabuleiro da fase 60 com doces e gelos" loading=lazy decoding=async></li><li><img src="img/cr-002-pt.webp" width="560" height="1214" alt="Mapa das Grutas de Amora, perto da fase 55" loading=lazy decoding=async></li></ul>
 <div class="atalhos"><a class="botao" href="suporte.html#cotton-rush">Suporte</a><a class="botao claro" href="privacidade-cotton-rush.html">Privacidade</a></div>
-<img src="img/cr-tilo.webp" width="565" height="662" alt="Tilo, o ratinho do Cotton Rush, de lenço verde" class="tilo" loading="lazy">
-</div>
-<ul class="telas"><li><img src="img/cr-003-pt.webp" width="560" height="1214" alt="Mapa do Farol de Açúcar, perto da fase 500" loading=lazy decoding=async></li><li><img src="img/cr-071-pt.webp" width="560" height="1214" alt="Tabuleiro da fase 60 com doces e gelos" loading=lazy decoding=async></li><li><img src="img/cr-002-pt.webp" width="560" height="1214" alt="Mapa das Grutas de Amora, perto da fase 55" loading=lazy decoding=async></li></ul>
+</section>
+<section class="cena tg">
+<span class="ancora" id="tidygo"></span>
+<div class="palco">
+<div class="caixas tras" aria-hidden="true"><div class="atras"><img src="img/t-caixa.webp" width="360" height="300" alt="" ></div><div class="atras"><img src="img/t-caixa.webp" width="360" height="300" alt="" ></div><div class="atras"><img src="img/t-caixa.webp" width="360" height="300" alt="" ></div></div>
+<div class="fim"><h2><img src="img/tg-logo.webp" width="900" height="287" alt="TidyGO!" ></h2><p>Tem coisa espalhada pela casa toda. Ache as peças que combinam, encha as caixas e deixe cada lugar em ordem, da garagem à piscina.</p><p class="breve">Em breve para iPhone.</p></div>
+<div aria-hidden="true"><img src="img/t-bola-1.webp" width="237" height="240" alt="" class="item" data-c="0"><img src="img/t-fruta-1.webp" width="228" height="231" alt="" class="item" data-c="1"><img src="img/t-sapato-1.webp" width="231" height="240" alt="" class="item" data-c="2"><img src="img/t-bola-2.webp" width="239" height="240" alt="" class="item" data-c="0"><img src="img/t-fruta-2.webp" width="240" height="238" alt="" class="item" data-c="1"><img src="img/t-sapato-2.webp" width="240" height="176" alt="" class="item" data-c="2"><img src="img/t-bola-3.webp" width="240" height="240" alt="" class="item" data-c="0"><img src="img/t-fruta-3.webp" width="228" height="224" alt="" class="item" data-c="1"><img src="img/t-sapato-3.webp" width="240" height="184" alt="" class="item" data-c="2"><img src="img/t-bola-4.webp" width="238" height="240" alt="" class="item" data-c="0"><img src="img/t-fruta-4.webp" width="213" height="240" alt="" class="item" data-c="1"><img src="img/t-sapato-4.webp" width="240" height="236" alt="" class="item" data-c="2"><img src="img/t-bola-5.webp" width="211" height="221" alt="" class="item" data-c="0"><img src="img/t-fruta-5.webp" width="180" height="240" alt="" class="item" data-c="1"><img src="img/t-sapato-6.webp" width="240" height="198" alt="" class="item" data-c="2"><img src="img/t-bola-7.webp" width="237" height="240" alt="" class="item" data-c="0"><img src="img/t-fruta-6.webp" width="240" height="236" alt="" class="item" data-c="1"><img src="img/t-sapato-7.webp" width="240" height="173" alt="" class="item" data-c="2"><img src="img/t-bola-8.webp" width="227" height="228" alt="" class="item" data-c="0"><img src="img/t-fruta-7.webp" width="240" height="226" alt="" class="item" data-c="1"><img src="img/t-sapato-8.webp" width="240" height="183" alt="" class="item" data-c="2"><img src="img/t-bola-1.webp" width="237" height="240" alt="" class="item" data-c="0"><img src="img/t-fruta-1.webp" width="228" height="231" alt="" class="item" data-c="1"><img src="img/t-sapato-1.webp" width="231" height="240" alt="" class="item" data-c="2"><img src="img/t-bola-2.webp" width="239" height="240" alt="" class="item" data-c="0"><img src="img/t-fruta-2.webp" width="240" height="238" alt="" class="item" data-c="1"><img src="img/t-sapato-2.webp" width="240" height="176" alt="" class="item" data-c="2"><img src="img/t-bola-3.webp" width="240" height="240" alt="" class="item" data-c="0"><img src="img/t-fruta-3.webp" width="228" height="224" alt="" class="item" data-c="1"><img src="img/t-sapato-3.webp" width="240" height="184" alt="" class="item" data-c="2"></div>
+<div class="caixas frente" aria-hidden="true"><div class="caixa"><img src="img/t-caixa.webp" width="360" height="300" alt="" ><p>Bolas<b>0/10</b></p></div><div class="caixa"><img src="img/t-caixa.webp" width="360" height="300" alt="" ><p>Frutas<b>0/10</b></p></div><div class="caixa"><img src="img/t-caixa.webp" width="360" height="300" alt="" ><p>Sapatos<b>0/10</b></p></div></div>
+<canvas class="festa" aria-hidden="true"></canvas>
 </div>
 </section>
-<section class="jogo tg" id="tidygo">
-<div class="fala">
-<h2><img src="img/tg-logo.webp" width="900" height="287" alt="TidyGO!" ></h2>
-<p>Tem coisa espalhada pela casa toda. Ache as peças que combinam, encha as caixas e deixe cada lugar em ordem, da garagem à piscina.</p>
-<p class="breve">Em breve para iPhone.</p>
+<section class="fita tg">
+<ul><li><img src="img/tg-garagem-pt.webp" width="560" height="1111" alt="Fase da Garagem com ferramentas e tintas espalhadas" loading=lazy decoding=async></li><li><img src="img/tg-piscina-pt.webp" width="560" height="1111" alt="Fase da Piscina com boias e toalhas espalhadas" loading=lazy decoding=async></li><li><img src="img/tg-cozinha-pt.webp" width="560" height="1111" alt="Fase da Cozinha com panelas e frutas espalhadas" loading=lazy decoding=async></li><li><img src="img/tg-cafeteria-pt.webp" width="560" height="1111" alt="Fase da Cafeteria com pães e louças espalhados" loading=lazy decoding=async></li></ul>
 <div class="atalhos"><a class="botao" href="suporte.html#tidygo">Suporte</a><a class="botao claro" href="privacidade-tidygo.html">Privacidade</a></div>
-</div>
-<ul class="telas"><li><img src="img/tg-garagem-pt.webp" width="560" height="1111" alt="Fase da Garagem com ferramentas e tintas espalhadas" loading=lazy decoding=async></li><li><img src="img/tg-piscina-pt.webp" width="560" height="1111" alt="Fase da Piscina com boias e toalhas espalhadas" loading=lazy decoding=async></li><li><img src="img/tg-cozinha-pt.webp" width="560" height="1111" alt="Fase da Cozinha com panelas e frutas espalhadas" loading=lazy decoding=async></li><li><img src="img/tg-cafeteria-pt.webp" width="560" height="1111" alt="Fase da Cafeteria com pães e louças espalhados" loading=lazy decoding=async></li></ul>
 </section>
 <section class="ajuda">
 <h2>Precisa de ajuda?</h2>
-<div><p>Travou, perdeu progresso ou tem uma ideia? Escreva para a gente.</p><a class="correio" href="mailto:lgmarca@outlook.com.br?subject=Suporte%20Bolim%20Games">lgmarca@outlook.com.br</a><div class="atalhos" style="--fundo:var(--verde)"><a class="botao" href="suporte.html">Ver o suporte</a></div></div>
+<p>Travou, perdeu progresso ou tem uma ideia? Escreva para a gente.</p>
+<svg class="fio-fim" viewBox="0 0 740 190" aria-hidden="true"><defs><mask id="revela"><path class="traco" pathLength="1" d="M-20 60C130 10 250 150 370 110S470 0 400 20S330 170 480 150S690 40 700 90S560 180 370 178" fill="none" stroke="#fff" stroke-width="22"/></mask></defs><g mask="url(#revela)"><path class="corda" d="M-20 60C130 10 250 150 370 110S470 0 400 20S330 170 480 150S690 40 700 90S560 180 370 178"/><path class="volta" d="M-20 60C130 10 250 150 370 110S470 0 400 20S330 170 480 150S690 40 700 90S560 180 370 178"/></g></svg>
+<a class="correio" href="mailto:lgmarca@outlook.com.br?subject=Suporte%20Bolim%20Games">lgmarca@outlook.com.br</a>
+<div class="atalhos" style="--fundo:var(--verde)"><a class="botao" href="suporte.html">Ver o suporte</a></div>
 </section>
-<script src="brinquedos.js" defer></script>
+<button class="mov" type="button" hidden><svg class="toca" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.500z"/></svg><svg class="para" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.500v12H3zM9.500 2H13v12H9.500z"/></svg><span class="toca">Ligar movimento</span><span class="para">Parar movimento</span></button>
+<script src="doces.js" defer></script>
+<script src="movimento.js" defer></script>
 </main>
 <footer>
 <a href="suporte.html">Suporte</a>
