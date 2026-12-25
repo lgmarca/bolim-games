@@ -347,10 +347,10 @@ def inicio(l, r):
 <div class="atalhos" style="--fundo:var(--verde)"><a class="botao" href="suporte.html">{t['ver_sup']}</a></div>
 </section>
 <button class="mov" type="button" hidden><svg class="toca" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.500z"/></svg><svg class="para" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.500v12H3zM9.500 2H13v12H9.500z"/></svg><span class="toca">{t['ligar']}</span><span class="para">{t['pausar']}</span></button>
-<script src="{r}doces.js" defer></script>
+<script src="{r}doces.js" defer onerror="document.documentElement.dataset.mov='off'"></script>
 <script src="{r}koi-lago.js" defer></script>
 <script src="{r}koi.js" defer></script>
-<script src="{r}movimento.js" defer></script>"""
+<script src="{r}movimento.js" defer onerror="document.documentElement.dataset.mov='off'"></script>"""
 
 
 # O fio dá uma laçada e termina no e-mail.
@@ -378,6 +378,9 @@ def privacidade(l, r, chave, icone, nome):
     t = T[l]
     resumo, partes = t[chave]
     corpo = "".join(f"<h2>{h}</h2>" + "".join(f"<p>{p}</p>" for p in ps) for h, ps in partes + t["p_fim"])
+    if chave == "p_kb":   # o botão tem outro nome neste jogo
+        for de, para in (("Apagar meus dados", "Apagar meu progresso"), ("Delete my data", "Erase my progress")):
+            corpo = corpo.replace(de, para)
     return f"""<article class="pagina">
 {img(r, icone, '', 'class="icone"')}
 <h1>{t['pol']}: {nome}</h1>

@@ -7,7 +7,7 @@ class LagoVivo {
     tela.addEventListener('keydown', e => {
       const P = this.livres(); if (!this.jogo || !P.length) return;
       if (e.key.startsWith('Arrow')) { e.preventDefault(); this.foco = (this.foco + (e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1) + P.length) % P.length; }
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (this.foco < 0) this.foco = 0; else this.dispara(P[Math.min(this.foco, P.length - 1)]); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (this.foco < 0) this.foco = 0; else { this.dispara(P[Math.min(this.foco, P.length - 1)]); this.foco = Math.min(this.foco, this.livres().length - 1); } }
     });
     tela.addEventListener('blur', () => { this.foco = -1; });
   }

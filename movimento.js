@@ -232,12 +232,14 @@
   // ---------- 6. Koi Blast!: a roda de carpas dispara e revela o nome; ondas trocam de lago; no fim, um lago para jogar ----------
   {
     const el = $('.cena.kb'), palco = $('.palco', el), tela = $('.lago', el), espera = $('.espera', el), nome = $('.nome', el), partes = [...nome.children], nomes = $$('.passeio b', el), leg = $('.passeio p', el), vez = $('.vez', el), ancora = $('.ancora', el);
-    let L, A, passou = false, vivo2 = null;
+    let L, A, indo = false, passou = false, vivo2 = null;
     const troca = [[2.55, 3.25], [3.6, 4.3], [4.65, 5.35]], centro = [[.5, .5], [.18, .7], [.82, .3]];
     try { const l = new LagoVivo(tela, $('.pontos b', el)); if (l.L.gl) { vivo2 = l; el.classList.add('vivo'); } } catch { /* sem WebGL: fica o lago parado */ }
+    tela.addEventListener('blur', () => { indo = false; });
     if (vivo2) {
       // A arte pesa: só desce quando a pessoa está chegando perto.
-      const olho = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; olho.disconnect(); const s = document.createElement('script'); s.src = el.dataset.r + 'koi-arte.js'; s.onload = () => vivo2.carrega(KOI_ARTE).catch(() => { el.classList.remove('vivo'); vivo2 = null; mede(); }); s.onerror = () => { el.classList.remove('vivo'); vivo2 = null; el.style.height = ''; mede(); }; document.head.append(s); }, { rootMargin: '250% 0px' }); olho.observe(el);
+      const para = () => { el.classList.remove('vivo'); vivo2 = null; el.style.height = ''; for (const e of [nome, ...partes]) e.removeAttribute('style'); mede(); };   // a arte não veio: volta o lago parado, com nome e texto
+      const olho = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; olho.disconnect(); const s = document.createElement('script'); s.src = el.dataset.r + 'koi-arte.js'; s.onload = () => vivo2.carrega(KOI_ARTE).catch(para); s.onerror = para; document.head.append(s); }, { rootMargin: '250% 0px' }); olho.observe(el);
       cena(el, () => { if (!vivo2) { el.style.height = ''; return; } L = palco.clientWidth; A = palco.clientHeight; el.style.height = A * 7.9 + 'px'; ancora.style.top = A * 1.75 + 'px'; vivo2.medida(L, A); }, (y, dt, agora, dy) => {
         if (!vivo2) return; const v = y / A, roda = v < .1 ? trecho(v, -.85, .1) : v < 1 ? 1 + trecho(v, .1, 1) : 2 + trecho(v, 1, 1.7) ** 1.7;
         if ((v > 1.02) !== passou) { passou = v > 1.02; if (passou && v < 2) for (const f of [1, .8, .6]) vivo2.L.onda(L / 2, A * .52, f); }
@@ -248,7 +250,7 @@
         partes.forEach((p, i) => { const q = trecho(v, 1.08 + i * .13, 1.45 + i * .13), m = q <= 0 ? 0 : 1 + 2 ** (-8 * q) * Math.sin((q * 7 - .75) * 2.094); p.style.transform = i ? `translateY(${((1 - suave(q)) * 46).toFixed(1)}px)` : `scale(${mix(.3, 1, q === 1 ? 1 : m).toFixed(3)})`; p.style.opacity = i ? suave(q) : 1; });
         nomes.forEach((n, i) => { const a = troca[i][0] + .22, q = suave(trecho(v, a, a + .32)), s = suave(trecho(v, i < 2 ? troca[i + 1][0] - .08 : 5.3, i < 2 ? troca[i + 1][0] + .22 : 5.6)); n.style.visibility = q > 0 && s < 1 ? 'visible' : 'hidden'; n.style.opacity = Math.min(q, 1 - s); n.style.transform = `translateY(calc(-50% + ${((1 - q) * 90 - s * 110).toFixed(1)}px)) scale(${mix(.9, 1, q).toFixed(3)})`; });
         leg.style.opacity = suave(trecho(v, 2.8, 3.1)) * (1 - trecho(v, 5.25, 5.5));
-        vez.style.opacity = jogo; vez.style.transform = `translateY(${((1 - jogo) * 50).toFixed(1)}px)`; tela.style.cursor = jogo > .9 ? 'pointer' : ''; tela.tabIndex = jogo > .9 ? 0 : -1;
+        vez.style.opacity = jogo; vez.style.transform = `translateY(${((1 - jogo) * 50).toFixed(1)}px)`; tela.style.cursor = jogo > .9 ? 'pointer' : ''; if (!indo && jogo < .5 && tela.matches(':focus-visible')) { indo = true; scrollTo({ top: el.getBoundingClientRect().top + scrollY + A * 6.3, behavior: 'instant' }); }   // chegou pelo teclado: leva até a parte de jogar, uma vez
       });
     }
     // Telas do jogo boiando na água
