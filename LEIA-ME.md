@@ -2,6 +2,8 @@
 
 Página dos jogos, suporte e políticas de privacidade, em português (raiz), inglês (`en/`) e espanhol (`es/`).
 
+- No ar: https://bolimgames.lgmarca.workers.dev (Cloudflare) e https://lgmarca.github.io/bolim-games/ (GitHub). **Não desligar o do GitHub:** jogos já instalados abrem a política por ele.
+- Publicar: `git push` atualiza o do GitHub; depois, nesta pasta, `npx wrangler@4.177.0 deploy` atualiza o da Cloudflare. Fazer sempre os dois.
 - Ver: duplo clique em `index.html`.
 - Mudar texto: editar `gerar.py` e rodar `python -I gerar.py` (precisa do Pillow). Não editar os `.html` direto: são refeitos.
 - Movimento da página inicial: `movimento.js` (cenas), `doces.js` (tabuleiro) e `inicio.css`. Conferir a regra do tabuleiro: `node teste_doces.js`.

@@ -1,0 +1,8 @@
+{
+  "name": "bolimgames",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": false,
+  // o que não é página fica de fora em .assetsignore
+  "assets": { "directory": "." }
+}
