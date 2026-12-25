@@ -63,11 +63,12 @@ T = {
     ("Como mudo o idioma?", "Em Ajustes, toque em Idioma. O jogo tem português e inglês."),
   ],
   "pol": "Política de privacidade", "data": "Atualizada em 24 de dezembro de 2026.",
-  "p_cr": ("O Cotton Rush não tem cadastro, não rastreia você e não coleta seus dados pessoais. O que você faz no jogo fica no seu iPhone.", [
+  "p_cr": ("O Cotton Rush não tem cadastro, não rastreia você e não coleta seus dados pessoais. O que você faz no jogo fica no seu aparelho.", [
     ("O que fica no aparelho", ["Fases, estrelas, moedas, vidas, itens, avatar escolhido e ajustes. Servem só para o jogo continuar de onde você parou.", "O iOS também pode entregar ao jogo relatórios técnicos de travamento e desempenho. Eles ficam guardados no aparelho e não são enviados para nós."]),
     ("Compras", ["As compras de moedas são feitas pela App Store. A Apple cuida do pagamento, e nós não recebemos seu cartão, seu nome nem seu endereço. O jogo recebe da Apple só a confirmação da compra, e nós vemos relatórios de vendas da App Store.", "Vale também a <a href=\"https://www.apple.com/br/legal/privacy/\">política de privacidade da Apple</a>."]),
     ("Avisos", ["Se você ligar o aviso de vidas cheias, o próprio iPhone agenda e mostra a mensagem. Nada passa por um servidor. Você desliga em Ajustes, no jogo ou no iPhone."]),
     ("Anúncios e outras empresas", ["Esta versão não tem anúncios, ferramentas de análise nem código de outras empresas que receba seus dados. Não vendemos nem compartilhamos dados. Se isso mudar, esta política muda antes."]),
+    ("No Android", ["A versão para Android está em teste. Ela guarda só as fases, as estrelas e as derrotas, não vende nada e não manda avisos. A única permissão que usa é a de vibrar.", "Se o backup do Google estiver ligado no aparelho, a cópia pode incluir o seu progresso. Ela fica na sua conta Google, e nós não temos acesso."]),
   ]),
   "p_tg": ("O TidyGO! não tem cadastro, não rastreia você e não coleta seus dados pessoais. O que você faz no jogo fica no seu iPhone.", [
     ("O que fica no aparelho", ["Partida em andamento, estrelas e melhor tempo de cada fase, e ajustes, para o jogo continuar de onde você parou. Nada disso é enviado para nós."]),
@@ -124,11 +125,12 @@ T = {
     ("How do I change the language?", "In Settings, tap Language. The game is available in Portuguese and English."),
   ],
   "pol": "Privacy policy", "data": "Updated December 24, 2026.",
-  "p_cr": ("Cotton Rush has no sign-up, does not track you and does not collect your personal data. What you do in the game stays on your iPhone.", [
+  "p_cr": ("Cotton Rush has no sign-up, does not track you and does not collect your personal data. What you do in the game stays on your device.", [
     ("What stays on the device", ["Levels, stars, coins, lives, items, your chosen avatar and settings. They are used only so the game can continue where you left off.", "iOS may also give the game technical reports about crashes and performance. They are kept on the device and are not sent to us."]),
     ("Purchases", ["Coin purchases are made through the App Store. Apple handles the payment, and we do not receive your card, name or address. The game receives only the purchase confirmation from Apple, and we see App Store sales reports.", "<a href=\"https://www.apple.com/legal/privacy/\">Apple's privacy policy</a> also applies."]),
     ("Notifications", ["If you turn on the full lives notice, your iPhone schedules and shows the message itself. Nothing goes through a server. You can turn it off in Settings, in the game or on the iPhone."]),
     ("Ads and other companies", ["This version has no ads, no analytics tools and no third-party code that receives your data. We do not sell or share data. If that changes, this policy will change first."]),
+    ("On Android", ["The Android version is in testing. It keeps only your levels, stars and losses, sells nothing and sends no notifications. The only permission it uses is vibration.", "If Google backup is turned on, the copy may include your progress. It stays in your Google account, and we have no access to it."]),
   ]),
   "p_tg": ("TidyGO! has no sign-up, does not track you and does not collect your personal data. What you do in the game stays on your iPhone.", [
     ("What stays on the device", ["Your current game, the stars and best time for each level, and your settings, so the game can continue where you left off. None of this is sent to us."]),
@@ -185,11 +187,12 @@ T = {
     ("¿El juego está en español?", "Todavía no. Por ahora está en portugués e inglés."),
   ],
   "pol": "Política de privacidad", "data": "Actualizada el 24 de diciembre de 2026.",
-  "p_cr": ("Cotton Rush no tiene registro, no te rastrea y no recopila tus datos personales. Lo que haces en el juego se queda en tu iPhone.", [
+  "p_cr": ("Cotton Rush no tiene registro, no te rastrea y no recopila tus datos personales. Lo que haces en el juego se queda en tu dispositivo.", [
     ("Lo que queda en el dispositivo", ["Niveles, estrellas, monedas, vidas, objetos, avatar elegido y ajustes. Solo sirven para que el juego siga donde lo dejaste.", "iOS también puede entregar al juego informes técnicos de fallos y rendimiento. Se guardan en el dispositivo y no se nos envían."]),
     ("Compras", ["Las compras de monedas se hacen en la App Store. Apple gestiona el pago, y nosotros no recibimos tu tarjeta, tu nombre ni tu dirección. El juego recibe de Apple solo la confirmación de la compra, y nosotros vemos informes de ventas de la App Store.", "También se aplica la <a href=\"https://www.apple.com/es/legal/privacy/\">política de privacidad de Apple</a>."]),
     ("Avisos", ["Si activas el aviso de vidas llenas, el propio iPhone programa y muestra el mensaje. Nada pasa por un servidor. Puedes desactivarlo en Ajustes, en el juego o en el iPhone."]),
     ("Anuncios y otras empresas", ["Esta versión no tiene anuncios, herramientas de analítica ni código de otras empresas que reciba tus datos. No vendemos ni compartimos datos. Si eso cambia, esta política cambiará antes."]),
+    ("En Android", ["La versión para Android está en pruebas. Guarda solo los niveles, las estrellas y las derrotas, no vende nada y no envía avisos. El único permiso que usa es el de vibrar.", "Si la copia de seguridad de Google está activada, puede incluir tu progreso. Queda en tu cuenta de Google, y nosotros no tenemos acceso."]),
   ]),
   "p_tg": ("TidyGO! no tiene registro, no te rastrea y no recopila tus datos personales. Lo que haces en el juego se queda en tu iPhone.", [
     ("Lo que queda en el dispositivo", ["Partida en curso, estrellas y mejor tiempo de cada nivel, y ajustes, para que el juego siga donde lo dejaste. Nada de esto se nos envía."]),
@@ -384,7 +387,7 @@ def privacidade(l, r, chave, icone, nome):
     return f"""<article class="pagina">
 {img(r, icone, '', 'class="icone"')}
 <h1>{t['pol']}: {nome}</h1>
-<p class="data">{t['data_kb'] if chave == 'p_kb' else t['data']}</p>
+<p class="data">{t.get('data_' + chave[2:], t['data'])}</p>
 <p class="resumo">{resumo}</p>
 {corpo}
 <h2>{t['contato']}</h2><p>Bolim Games</p>{mail(t)}
@@ -394,6 +397,7 @@ def privacidade(l, r, chave, icone, nome):
 # Koi Blast!: textos dos três idiomas
 KB = {
 "pt": {
+  "data_cr": 'Atualizada em 25 de dezembro de 2026.',
   "data_kb": 'Atualizada em 25 de dezembro de 2026.',
   "espera": 'Espere a hora certa…',
   "lagos": ['Cerejeiras', 'Lago do Outono', 'Noite de Vaga-lumes'],
@@ -407,6 +411,7 @@ KB = {
   "p_kb": ('O Koi Blast! não tem cadastro e não pede nome, idade, foto, contato nem localização. O que você faz no jogo fica no seu iPhone. O jogo é grátis e mostra anúncios do Google.', [('O que fica no aparelho', ['Fases, estrelas, carpas da coleção, partida em andamento e ajustes. Nada disso é enviado para nós.']), ('Anúncios', ['O jogo mostra anúncios do Google (AdMob): uma faixa durante a fase e vídeos que você escolhe ver. O Google pode usar dados do aparelho, como o endereço IP e identificadores, para mostrar e medir anúncios. Onde a lei pede, o jogo pergunta antes, e você muda a escolha em Ajustes.', 'Os anúncios são limitados aos indicados para todas as idades.']), ('Permissões e compras', ['O jogo não pede acesso a câmera, microfone, fotos, contatos nem localização, e não vende nada.'])]),
 },
 "en": {
+  "data_cr": 'Updated December 25, 2026.',
   "data_kb": 'Updated December 25, 2026.',
   "espera": 'Wait for it…',
   "lagos": ['Cherry Blossoms', 'Autumn Pond', 'Firefly Night'],
@@ -420,6 +425,7 @@ KB = {
   "p_kb": ('Koi Blast! has no sign-up and does not ask for your name, age, photos, contacts or location. What you do in the game stays on your iPhone. The game is free and shows Google ads.', [('What stays on the device', ['Levels, stars, koi in your collection, the round in progress and settings. None of it is sent to us.']), ('Ads', ['The game shows Google ads (AdMob): a banner during levels and videos you choose to watch. Google may use device data, such as the IP address and identifiers, to show and measure ads. Where the law requires it, the game asks first, and you can change your choice in Settings.', 'Ads are limited to those suitable for all ages.']), ('Permissions and purchases', ['The game does not ask for access to the camera, microphone, photos, contacts or location, and it sells nothing.'])]),
 },
 "es": {
+  "data_cr": 'Actualizada el 25 de diciembre de 2026.',
   "data_kb": 'Actualizada el 25 de diciembre de 2026.',
   "espera": 'Espera el momento…',
   "lagos": ['Cerezos', 'Estanque de Otoño', 'Noche de Luciérnagas'],
