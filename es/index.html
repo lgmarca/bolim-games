@@ -70,9 +70,19 @@
 <ul><li><img src="../img/tg-garagem-en.webp" width="560" height="1111" alt="Nivel del garaje con herramientas y pinturas por todas partes" loading=lazy decoding=async></li><li><img src="../img/tg-piscina-en.webp" width="560" height="1111" alt="Nivel de la piscina con flotadores y toallas por todas partes" loading=lazy decoding=async></li><li><img src="../img/tg-cozinha-en.webp" width="560" height="1111" alt="Nivel de la cocina con ollas y frutas por todas partes" loading=lazy decoding=async></li><li><img src="../img/tg-cafeteria-en.webp" width="560" height="1111" alt="Nivel de la cafetería con panes y vajilla por todas partes" loading=lazy decoding=async></li></ul>
 <div class="atalhos"><a class="botao" href="suporte.html#tidygo">Soporte</a><a class="botao claro" href="privacidade-tidygo.html">Privacidad</a></div>
 </section>
-<section class="kb">
+<section class="cena kb" data-r="../">
 <span class="ancora" id="koi-blast"></span>
-<h2><img src="../img/kb-logo.webp" width="900" height="597" alt="Koi Blast!" ></h2><p>Las carpas nadan sueltas y nunca paran. Espera el momento justo, toca y mira cómo cada una sale disparada hacia la flor de su familia.</p><p class="breve">Muy pronto para iPhone.</p>
+<div class="palco">
+<canvas class="lago" tabindex="0" role="application" aria-label="Estanque de carpas para jugar. Usa las flechas para elegir una carpa y Enter para lanzarla."></canvas>
+<p class="espera" aria-hidden="true">Espera el momento…</p>
+<div class="nome"><h2><img src="../img/kb-logo.webp" width="900" height="597" alt="Koi Blast!" ></h2><p>Las carpas nadan sueltas y nunca paran. Espera el momento justo, toca y mira cómo cada una sale disparada hacia la flor de su familia.</p><p class="breve">Muy pronto para iPhone.</p></div>
+<div class="passeio"><b aria-hidden="true">Cerezos</b><b aria-hidden="true">Estanque de Otoño</b><b aria-hidden="true">Noche de Luciérnagas</b><p>120 niveles en seis estanques</p></div>
+<div class="vez"><h3>Te toca</h3><p>Toca una carpa con el camino libre. Tres de la misma familia abren el loto.</p><p class="pontos"><b>0</b> lotos</p></div>
+</div>
+<svg class="beira" viewBox="0 0 2400 92" preserveAspectRatio="none" aria-hidden="true"><path class="tras" d="M0 0H2400V46Q2325 8 2250 46Q2175 90 2100 46Q2025 8 1950 46Q1875 90 1800 46Q1725 8 1650 46Q1575 90 1500 46Q1425 8 1350 46Q1275 90 1200 46Q1125 8 1050 46Q975 90 900 46Q825 8 750 46Q675 90 600 46Q525 8 450 46Q375 90 300 46Q225 8 150 46Q75 90 0 46Z"/><path d="M0 0H2400V46Q2325 8 2250 46Q2175 90 2100 46Q2025 8 1950 46Q1875 90 1800 46Q1725 8 1650 46Q1575 90 1500 46Q1425 8 1350 46Q1275 90 1200 46Q1125 8 1050 46Q975 90 900 46Q825 8 750 46Q675 90 600 46Q525 8 450 46Q375 90 300 46Q225 8 150 46Q75 90 0 46Z"/></svg>
+</section>
+<section class="telas-kb kb">
+<svg class="beira" viewBox="0 0 2400 92" preserveAspectRatio="none" aria-hidden="true"><path class="tras" d="M0 0H2400V46Q2325 8 2250 46Q2175 90 2100 46Q2025 8 1950 46Q1875 90 1800 46Q1725 8 1650 46Q1575 90 1500 46Q1425 8 1350 46Q1275 90 1200 46Q1125 8 1050 46Q975 90 900 46Q825 8 750 46Q675 90 600 46Q525 8 450 46Q375 90 300 46Q225 8 150 46Q75 90 0 46Z"/><path d="M0 0H2400V46Q2325 8 2250 46Q2175 90 2100 46Q2025 8 1950 46Q1875 90 1800 46Q1725 8 1650 46Q1575 90 1500 46Q1425 8 1350 46Q1275 90 1200 46Q1125 8 1050 46Q975 90 900 46Q825 8 750 46Q675 90 600 46Q525 8 450 46Q375 90 300 46Q225 8 150 46Q75 90 0 46Z"/></svg>
 <ul><li><img src="../img/kb-bambu-es.webp" width="560" height="1214" alt="Estanque de bambú con carpas de varios colores" loading=lazy decoding=async></li><li><img src="../img/kb-cerejeiras-es.webp" width="560" height="1214" alt="Estanque de cerezos con carpas escondidas en el fondo" loading=lazy decoding=async></li><li><img src="../img/kb-outono-es.webp" width="560" height="1214" alt="Estanque de otoño con carpas dormidas bajo hojas" loading=lazy decoding=async></li><li><img src="../img/kb-colecao-es.webp" width="560" height="1214" alt="Colección de las carpas que viven en el estanque" loading=lazy decoding=async></li></ul>
 <div class="atalhos"><a class="botao" href="suporte.html#koi-blast">Soporte</a><a class="botao claro" href="privacidade-koi-blast.html">Privacidad</a></div>
 </section>
@@ -85,6 +95,8 @@
 </section>
 <button class="mov" type="button" hidden><svg class="toca" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.500z"/></svg><svg class="para" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.500v12H3zM9.500 2H13v12H9.500z"/></svg><span class="toca">Activar movimiento</span><span class="para">Parar movimiento</span></button>
 <script src="../doces.js" defer></script>
+<script src="../koi-lago.js" defer></script>
+<script src="../koi.js" defer></script>
 <script src="../movimento.js" defer></script>
 </main>
 <footer>

@@ -265,6 +265,11 @@ CABECA = """
 <script>(function(d){{var m;try{{m=localStorage.getItem("mov")}}catch(e){{}}d.dataset.mov=m||(matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on")}})(document.documentElement)</script>"""
 
 
+def onda(cls):
+    d = "M0 0H2400V46" + "".join(f"Q{x - 75} {90 if i % 2 else 8} {x - 150} 46" for i, x in enumerate(range(2400, 0, -150))) + "Z"
+    return f'<svg class="{cls}" viewBox="0 0 2400 92" preserveAspectRatio="none" aria-hidden="true"><path class="tras" d="{d}"/><path d="{d}"/></svg>'
+
+
 def inicio(l, r):
     t = T[l]
     coisas = ""
@@ -318,9 +323,19 @@ def inicio(l, r):
 <ul>{telas([f'tg-{k}-{tl}' for k in ('garagem', 'piscina', 'cozinha', 'cafeteria')], t['alt_tg'])}</ul>
 {atalhos('tidygo')}
 </section>
-<section class="kb">
+<section class="cena kb" data-r="{r}">
 <span class="ancora" id="koi-blast"></span>
-<h2>{img(r, 'kb-logo', 'Koi Blast!')}</h2><p>{t['kb']}</p><p class="breve">{t['breve']}</p>
+<div class="palco">
+<canvas class="lago" tabindex="0" role="application" aria-label="{t['alt_lago']}"></canvas>
+<p class="espera" aria-hidden="true">{t['espera']}</p>
+<div class="nome"><h2>{img(r, 'kb-logo', 'Koi Blast!')}</h2><p>{t['kb']}</p><p class="breve">{t['breve']}</p></div>
+<div class="passeio">{''.join(f'<b aria-hidden="true">{n}</b>' for n in t['lagos'])}<p>{t['lagos_p']}</p></div>
+<div class="vez"><h3>{t['vez_h']}</h3><p>{t['vez_kb']}</p><p class="pontos"><b>0</b> {t['lotus']}</p></div>
+</div>
+{onda('beira')}
+</section>
+<section class="telas-kb kb">
+{onda('beira')}
 <ul>{telas([f'kb-{k}-{l}' for k in ('bambu', 'cerejeiras', 'outono', 'colecao')], t['alt_kb'])}</ul>
 {atalhos('koi-blast')}
 </section>
@@ -333,6 +348,8 @@ def inicio(l, r):
 </section>
 <button class="mov" type="button" hidden><svg class="toca" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.500z"/></svg><svg class="para" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.500v12H3zM9.500 2H13v12H9.500z"/></svg><span class="toca">{t['ligar']}</span><span class="para">{t['pausar']}</span></button>
 <script src="{r}doces.js" defer></script>
+<script src="{r}koi-lago.js" defer></script>
+<script src="{r}koi.js" defer></script>
 <script src="{r}movimento.js" defer></script>"""
 
 
@@ -375,6 +392,12 @@ def privacidade(l, r, chave, icone, nome):
 KB = {
 "pt": {
   "data_kb": 'Atualizada em 25 de dezembro de 2026.',
+  "espera": 'Espere a hora certa…',
+  "lagos": ['Cerejeiras', 'Lago do Outono', 'Noite de Vaga-lumes'],
+  "lagos_p": '120 fases em seis lagos',
+  "vez_kb": 'Toque numa carpa com a frente livre. Três da mesma família abrem o lótus.',
+  "lotus": 'lótus',
+  "alt_lago": 'Lago com carpas para jogar. Use as setas para escolher uma carpa e Enter para disparar.',
   "kb": 'As carpas nadam soltas e nunca param. Espere a hora certa, toque e veja cada uma disparar até a flor da sua família.',
   "alt_kb": ['Lago no bambuzal com carpas de várias cores', 'Lago das cerejeiras com carpas escondidas no fundo', 'Lago de outono com carpas dormindo sob folhas', 'Coleção com as carpas que moram no lago'],
   "faq_kb": [('Onde fica salvo o meu progresso?', 'No seu iPhone. O Koi Blast! não tem conta: se você apagar o jogo, as fases e as carpas vão junto. Um backup do iPhone pode guardar uma cópia.'), ('Como apago meus dados?', 'No jogo, abra Ajustes e toque em Apagar meu progresso. Apagar o app também remove tudo do aparelho.'), ('Preciso ver anúncio para ganhar?', 'Não. Toda fase pode ser vencida sem ajuda. Os vídeos são opcionais e dão uma ajuda extra ou deixam continuar a partida.'), ('Como mudo o idioma?', 'Em Ajustes, escolha português, inglês ou espanhol.')],
@@ -382,6 +405,12 @@ KB = {
 },
 "en": {
   "data_kb": 'Updated December 25, 2026.',
+  "espera": 'Wait for it…',
+  "lagos": ['Cherry Blossoms', 'Autumn Pond', 'Firefly Night'],
+  "lagos_p": '120 levels across six ponds',
+  "vez_kb": 'Tap a koi with a clear path ahead. Three of a family open the lotus.',
+  "lotus": 'lotus',
+  "alt_lago": 'Playable koi pond. Use the arrow keys to choose a koi and Enter to send it.',
   "kb": "The koi swim free and never stop. Wait for the right moment, tap, and watch each one dash to its family's flower.",
   "alt_kb": ['Bamboo pond with koi of many colours', 'Cherry blossom pond with koi hidden in the deep', 'Autumn pond with koi asleep under lily pads', 'Collection of the koi living in the pond'],
   "faq_kb": [('Where is my progress saved?', 'On your iPhone. Koi Blast! has no account: if you delete the game, your levels and koi go with it. An iPhone backup may keep a copy.'), ('How do I delete my data?', 'In the game, open Settings and tap Erase my progress. Deleting the app also removes everything from the device.'), ('Do I have to watch ads to win?', 'No. Every level can be won without help. Videos are optional: they give extra help or let you continue a round.'), ('How do I change the language?', 'In Settings, choose Portuguese, English or Spanish.')],
@@ -389,6 +418,12 @@ KB = {
 },
 "es": {
   "data_kb": 'Actualizada el 25 de diciembre de 2026.',
+  "espera": 'Espera el momento…',
+  "lagos": ['Cerezos', 'Estanque de Otoño', 'Noche de Luciérnagas'],
+  "lagos_p": '120 niveles en seis estanques',
+  "vez_kb": 'Toca una carpa con el camino libre. Tres de la misma familia abren el loto.',
+  "lotus": 'lotos',
+  "alt_lago": 'Estanque de carpas para jugar. Usa las flechas para elegir una carpa y Enter para lanzarla.',
   "kb": 'Las carpas nadan sueltas y nunca paran. Espera el momento justo, toca y mira cómo cada una sale disparada hacia la flor de su familia.',
   "alt_kb": ['Estanque de bambú con carpas de varios colores', 'Estanque de cerezos con carpas escondidas en el fondo', 'Estanque de otoño con carpas dormidas bajo hojas', 'Colección de las carpas que viven en el estanque'],
   "faq_kb": [('¿Dónde se guarda mi progreso?', 'En tu iPhone. Koi Blast! no tiene cuenta: si borras el juego, los niveles y las carpas se van con él. Una copia de seguridad del iPhone puede guardar una copia.'), ('¿Cómo borro mis datos?', 'En el juego, abre Ajustes y toca Borrar mi progreso. Borrar la app también elimina todo del dispositivo.'), ('¿Tengo que ver anuncios para ganar?', 'No. Todos los niveles se pueden ganar sin ayuda. Los videos son opcionales: dan ayuda extra o dejan continuar la partida.'), ('¿Cómo cambio el idioma?', 'En Ajustes, elige portugués, inglés o español.')],

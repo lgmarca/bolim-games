@@ -229,7 +229,34 @@
     });
   }
 
-  // ---------- 6. Fim do fio: ele se desenha até o e-mail ----------
+  // ---------- 6. Koi Blast!: a roda de carpas dispara e revela o nome; ondas trocam de lago; no fim, um lago para jogar ----------
+  {
+    const el = $('.cena.kb'), palco = $('.palco', el), tela = $('.lago', el), espera = $('.espera', el), nome = $('.nome', el), partes = [...nome.children], nomes = $$('.passeio b', el), leg = $('.passeio p', el), vez = $('.vez', el), ancora = $('.ancora', el);
+    let L, A, passou = false, vivo2 = null;
+    const troca = [[2.55, 3.25], [3.6, 4.3], [4.65, 5.35]], centro = [[.5, .5], [.18, .7], [.82, .3]];
+    try { const l = new LagoVivo(tela, $('.pontos b', el)); if (l.L.gl) { vivo2 = l; el.classList.add('vivo'); } } catch { /* sem WebGL: fica o lago parado */ }
+    if (vivo2) {
+      // A arte pesa: só desce quando a pessoa está chegando perto.
+      const olho = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; olho.disconnect(); const s = document.createElement('script'); s.src = el.dataset.r + 'koi-arte.js'; s.onload = () => vivo2.carrega(KOI_ARTE).catch(() => { el.classList.remove('vivo'); vivo2 = null; mede(); }); s.onerror = () => { el.classList.remove('vivo'); vivo2 = null; el.style.height = ''; mede(); }; document.head.append(s); }, { rootMargin: '250% 0px' }); olho.observe(el);
+      cena(el, () => { if (!vivo2) { el.style.height = ''; return; } L = palco.clientWidth; A = palco.clientHeight; el.style.height = A * 7.9 + 'px'; ancora.style.top = A * 1.75 + 'px'; vivo2.medida(L, A); }, (y, dt, agora, dy) => {
+        if (!vivo2) return; const v = y / A, roda = v < .1 ? trecho(v, -.85, .1) : v < 1 ? 1 + trecho(v, .1, 1) : 2 + trecho(v, 1, 1.7) ** 1.7;
+        if ((v > 1.02) !== passou) { passou = v > 1.02; if (passou && v < 2) for (const f of [1, .8, .6]) vivo2.L.onda(L / 2, A * .52, f); }
+        let de = 0, para = 1, raio = [0, 0, 0]; troca.forEach(([a, b], i) => { const q = trecho(v, a, b); if (q > 0) { de = i; para = i + 1; raio = [centro[i][0] * L, centro[i][1] * A, q ** 1.5 * Math.hypot(L, A) * 1.05 + 1]; } if (q === 1) { de = para = i + 1; raio = [0, 0, 0]; } });
+        const jogo = suave(trecho(v, 5.55, 6.05)); vivo2.quadro(dt, { roda, anda: dy, passeio: trecho(v, 2.2, 5.75), de, para, raio, jogo });
+        const e = suave(trecho(v, -.15, .15)) * (1 - trecho(v, .94, 1.04)); espera.style.opacity = e; espera.style.transform = `scale(${(mix(.86, 1, e) + trecho(v, .1, .94) * .1 - suave(trecho(v, .86, 1)) * .25).toFixed(3)})`;
+        const sai = suave(trecho(v, 2.25, 2.65)); nome.style.visibility = v > 1.05 && sai < 1 ? 'visible' : 'hidden'; nome.style.opacity = Math.min(trecho(v, 1.05, 1.2), 1 - sai); nome.style.transform = `translateY(${(-sai * A * .3).toFixed(1)}px)`;
+        partes.forEach((p, i) => { const q = trecho(v, 1.08 + i * .13, 1.45 + i * .13), m = q <= 0 ? 0 : 1 + 2 ** (-8 * q) * Math.sin((q * 7 - .75) * 2.094); p.style.transform = i ? `translateY(${((1 - suave(q)) * 46).toFixed(1)}px)` : `scale(${mix(.3, 1, q === 1 ? 1 : m).toFixed(3)})`; p.style.opacity = i ? suave(q) : 1; });
+        nomes.forEach((n, i) => { const a = troca[i][0] + .22, q = suave(trecho(v, a, a + .32)), s = suave(trecho(v, i < 2 ? troca[i + 1][0] - .08 : 5.3, i < 2 ? troca[i + 1][0] + .22 : 5.6)); n.style.visibility = q > 0 && s < 1 ? 'visible' : 'hidden'; n.style.opacity = Math.min(q, 1 - s); n.style.transform = `translateY(calc(-50% + ${((1 - q) * 90 - s * 110).toFixed(1)}px)) scale(${mix(.9, 1, q).toFixed(3)})`; });
+        leg.style.opacity = suave(trecho(v, 2.8, 3.1)) * (1 - trecho(v, 5.25, 5.5));
+        vez.style.opacity = jogo; vez.style.transform = `translateY(${((1 - jogo) * 50).toFixed(1)}px)`; tela.style.cursor = jogo > .9 ? 'pointer' : ''; tela.tabIndex = jogo > .9 ? 0 : -1;
+      });
+    }
+    // Telas do jogo boiando na água
+    const agua = $('.telas-kb'), li = $$('li', agua); let H;
+    cena(agua, () => { H = innerHeight; }, (y, dt, agora) => { li.forEach((c, i) => { const q = suave(trecho(y, -H * (.95 - i * .07), -H * (.3 - i * .07))), b = agora * .9 + i * 1.7; c.style.transform = `translateY(${((1 - q) * 190 + Math.sin(b) * 9).toFixed(1)}px) rotate(${((1 - q) * (i % 2 ? 9 : -9) + Math.sin(b * .8 + 1) * 1.4).toFixed(2)}deg)`; }); });
+  }
+
+  // ---------- 7. Fim do fio: ele se desenha até o e-mail ----------
   {
     const el = $('.ajuda'), fios = $$('.fio-fim .traco', el); let A;
     cena(el, () => { A = innerHeight; }, y => { const q = suave(trecho(y, -A * 0.8, -A * 0.25)); fios.forEach(f => { f.style.strokeDashoffset = 1 - q; }); });

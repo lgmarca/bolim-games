@@ -70,9 +70,19 @@
 <ul><li><img src="img/tg-garagem-pt.webp" width="560" height="1111" alt="Fase da Garagem com ferramentas e tintas espalhadas" loading=lazy decoding=async></li><li><img src="img/tg-piscina-pt.webp" width="560" height="1111" alt="Fase da Piscina com boias e toalhas espalhadas" loading=lazy decoding=async></li><li><img src="img/tg-cozinha-pt.webp" width="560" height="1111" alt="Fase da Cozinha com panelas e frutas espalhadas" loading=lazy decoding=async></li><li><img src="img/tg-cafeteria-pt.webp" width="560" height="1111" alt="Fase da Cafeteria com pães e louças espalhados" loading=lazy decoding=async></li></ul>
 <div class="atalhos"><a class="botao" href="suporte.html#tidygo">Suporte</a><a class="botao claro" href="privacidade-tidygo.html">Privacidade</a></div>
 </section>
-<section class="kb">
+<section class="cena kb" data-r="">
 <span class="ancora" id="koi-blast"></span>
-<h2><img src="img/kb-logo.webp" width="900" height="597" alt="Koi Blast!" ></h2><p>As carpas nadam soltas e nunca param. Espere a hora certa, toque e veja cada uma disparar até a flor da sua família.</p><p class="breve">Em breve para iPhone.</p>
+<div class="palco">
+<canvas class="lago" tabindex="0" role="application" aria-label="Lago com carpas para jogar. Use as setas para escolher uma carpa e Enter para disparar."></canvas>
+<p class="espera" aria-hidden="true">Espere a hora certa…</p>
+<div class="nome"><h2><img src="img/kb-logo.webp" width="900" height="597" alt="Koi Blast!" ></h2><p>As carpas nadam soltas e nunca param. Espere a hora certa, toque e veja cada uma disparar até a flor da sua família.</p><p class="breve">Em breve para iPhone.</p></div>
+<div class="passeio"><b aria-hidden="true">Cerejeiras</b><b aria-hidden="true">Lago do Outono</b><b aria-hidden="true">Noite de Vaga-lumes</b><p>120 fases em seis lagos</p></div>
+<div class="vez"><h3>Sua vez</h3><p>Toque numa carpa com a frente livre. Três da mesma família abrem o lótus.</p><p class="pontos"><b>0</b> lótus</p></div>
+</div>
+<svg class="beira" viewBox="0 0 2400 92" preserveAspectRatio="none" aria-hidden="true"><path class="tras" d="M0 0H2400V46Q2325 8 2250 46Q2175 90 2100 46Q2025 8 1950 46Q1875 90 1800 46Q1725 8 1650 46Q1575 90 1500 46Q1425 8 1350 46Q1275 90 1200 46Q1125 8 1050 46Q975 90 900 46Q825 8 750 46Q675 90 600 46Q525 8 450 46Q375 90 300 46Q225 8 150 46Q75 90 0 46Z"/><path d="M0 0H2400V46Q2325 8 2250 46Q2175 90 2100 46Q2025 8 1950 46Q1875 90 1800 46Q1725 8 1650 46Q1575 90 1500 46Q1425 8 1350 46Q1275 90 1200 46Q1125 8 1050 46Q975 90 900 46Q825 8 750 46Q675 90 600 46Q525 8 450 46Q375 90 300 46Q225 8 150 46Q75 90 0 46Z"/></svg>
+</section>
+<section class="telas-kb kb">
+<svg class="beira" viewBox="0 0 2400 92" preserveAspectRatio="none" aria-hidden="true"><path class="tras" d="M0 0H2400V46Q2325 8 2250 46Q2175 90 2100 46Q2025 8 1950 46Q1875 90 1800 46Q1725 8 1650 46Q1575 90 1500 46Q1425 8 1350 46Q1275 90 1200 46Q1125 8 1050 46Q975 90 900 46Q825 8 750 46Q675 90 600 46Q525 8 450 46Q375 90 300 46Q225 8 150 46Q75 90 0 46Z"/><path d="M0 0H2400V46Q2325 8 2250 46Q2175 90 2100 46Q2025 8 1950 46Q1875 90 1800 46Q1725 8 1650 46Q1575 90 1500 46Q1425 8 1350 46Q1275 90 1200 46Q1125 8 1050 46Q975 90 900 46Q825 8 750 46Q675 90 600 46Q525 8 450 46Q375 90 300 46Q225 8 150 46Q75 90 0 46Z"/></svg>
 <ul><li><img src="img/kb-bambu-pt.webp" width="560" height="1214" alt="Lago no bambuzal com carpas de várias cores" loading=lazy decoding=async></li><li><img src="img/kb-cerejeiras-pt.webp" width="560" height="1214" alt="Lago das cerejeiras com carpas escondidas no fundo" loading=lazy decoding=async></li><li><img src="img/kb-outono-pt.webp" width="560" height="1214" alt="Lago de outono com carpas dormindo sob folhas" loading=lazy decoding=async></li><li><img src="img/kb-colecao-pt.webp" width="560" height="1214" alt="Coleção com as carpas que moram no lago" loading=lazy decoding=async></li></ul>
 <div class="atalhos"><a class="botao" href="suporte.html#koi-blast">Suporte</a><a class="botao claro" href="privacidade-koi-blast.html">Privacidade</a></div>
 </section>
@@ -85,6 +95,8 @@
 </section>
 <button class="mov" type="button" hidden><svg class="toca" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.500z"/></svg><svg class="para" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.500v12H3zM9.500 2H13v12H9.500z"/></svg><span class="toca">Ligar movimento</span><span class="para">Parar movimento</span></button>
 <script src="doces.js" defer></script>
+<script src="koi-lago.js" defer></script>
+<script src="koi.js" defer></script>
 <script src="movimento.js" defer></script>
 </main>
 <footer>
