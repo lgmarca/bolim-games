@@ -15,7 +15,7 @@
   float onda(vec2 p,float a){return sin(p.x*a+s*1.1)+sin(p.y*a*1.13-s*.9)+sin((p.x+p.y)*a*.71+s*.7);}
   void main(){vec2 p=v*r;float m=smoothstep(0.,r.x*.17,min(p.x,r.x-p.x))*smoothstep(0.,r.x*.2,min(p.y,r.y-p.y)+r.x*.06);
   vec2 d=vec2(onda(p,.021),onda(p.yx+40.,.019))*1.5*m*calmo;float luz=0.;
-  for(int i=0;i<8;i++){vec4 g=rip[i];if(g.w>0.){vec2 e=p-g.xy;float l=length(e),R=g.z*190.;float w=exp(-pow((l-R)/15.,2.))*g.w*(1.-g.z);d+=e/(l+.01)*w*9.*m;luz+=w*.5*m;}}
+  for(int i=0;i<8;i++){vec4 g=rip[i];if(g.w>0.){vec2 e=p-g.xy;float l=length(e),R=g.z*190.;float x=(l-R)/15.;float w=exp(-x*x)*g.w*(1.-g.z);d+=e/(l+.01)*w*9.*m;luz+=w*.5*m;}}
   vec2 e2=p-m2.xy;float l2=length(e2),b2=exp(-pow((l2-m2.z)/70.,2.))*step(1.,m2.z);d+=e2/(l2+.01)*b2*34.;luz+=b2*.2;vec2 uv=((p+d)*q.xy+q.zw);vec3 c=pega(t,uv);if(m2.z>1.)c=mix(pega(t2,uv),c,smoothstep(m2.z-16.,m2.z+16.,l2));
   vec2 z=p*.017;float k=0.;for(int i=0;i<3;i++){float n=float(i)+1.;z+=vec2(cos(s*.35/n+z.y*1.7),sin(s*.3/n+z.x*1.5))*.75;k+=1./abs(length(vec2(sin(z.x*n+s*.2),cos(z.y*n-s*.17)))*2.6+.12);}
   k=pow(k*.16,2.6);c+=vec3(.75,.95,.85)*min(k,.8)*.2*m*calmo;c+=luz*vec3(.8,1.,1.);
