@@ -1,4 +1,4 @@
-# © 2026 Bolim Games. Monta as 12 páginas (pt na raiz, en/ e es/). Uso: python -I gerar.py
+# © 2026 Bolim Games. Monta as 15 páginas (pt na raiz, en/ e es/). Uso: python -I gerar.py
 # Os textos ficam só aqui; o movimento da página inicial fica em movimento.js, doces.js e inicio.css. Depois de mudar um texto, rodar e conferir no navegador.
 import os
 from html import escape
@@ -6,7 +6,7 @@ from PIL import Image
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 MAIL = "lgmarca@outlook.com.br"
-PAG = ["index", "suporte", "privacidade-cotton-rush", "privacidade-tidygo"]
+PAG = ["index", "suporte", "privacidade-cotton-rush", "privacidade-tidygo", "privacidade-koi-blast"]
 NOME = {"pt": "Português", "en": "English", "es": "Español"}
 EULA = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
 REEMBOLSO = "https://reportaproblem.apple.com"
@@ -26,8 +26,8 @@ FIO = "[0.421,0.3941,0.3626,0.3602,0.3656,0.3716,0.3963,0.4248,0.4807,0.5153,0.5
 T = {
 "pt": {
   "jogos": "Jogos", "suporte": "Suporte", "priv": "Privacidade", "pula": "Ir para o conteúdo", "idioma": "Idioma",
-  "titulo": "Bolim Games: jogos para iPhone", "desc": "Cotton Rush e TidyGO!, os jogos da Bolim Games para iPhone. Suporte e política de privacidade.",
-  "abre": "Dois jogos para iPhone: um cheio de doces, outro cheio de bagunça.",
+  "titulo": "Bolim Games: jogos para iPhone", "desc": "Cotton Rush, TidyGO! e Koi Blast!, os jogos da Bolim Games para iPhone. Suporte e política de privacidade.",
+  "abre": "Três jogos para iPhone: um cheio de doces, um cheio de bagunça e um cheio de carpas.",
   "breve": "Em breve para iPhone.",
   "cr": "Tilo achou um fio cor-de-rosa e quer saber onde ele termina. Troque os doces de lugar, junte três iguais e abra caminho.",
   "siga": ["Siga o", "fio rosa"],
@@ -87,8 +87,8 @@ T = {
 },
 "en": {
   "jogos": "Games", "suporte": "Support", "priv": "Privacy", "pula": "Skip to content", "idioma": "Language",
-  "titulo": "Bolim Games: games for iPhone", "desc": "Cotton Rush and TidyGO!, the Bolim Games titles for iPhone. Support and privacy policy.",
-  "abre": "Two games for iPhone: one full of sweets, one full of mess.",
+  "titulo": "Bolim Games: games for iPhone", "desc": "Cotton Rush, TidyGO! and Koi Blast!, the Bolim Games titles for iPhone. Support and privacy policy.",
+  "abre": "Three games for iPhone: one full of sweets, one full of mess and one full of koi.",
   "breve": "Coming soon for iPhone.",
   "cr": "Tilo found a pink thread and wants to know where it ends. Swap the sweets, match three alike and clear a path.",
   "siga": ["Follow the", "pink thread"],
@@ -148,8 +148,8 @@ T = {
 },
 "es": {
   "jogos": "Juegos", "suporte": "Soporte", "priv": "Privacidad", "pula": "Ir al contenido", "idioma": "Idioma",
-  "titulo": "Bolim Games: juegos para iPhone", "desc": "Cotton Rush y TidyGO!, los juegos de Bolim Games para iPhone. Soporte y política de privacidad.",
-  "abre": "Dos juegos para iPhone: uno lleno de dulces, otro lleno de desorden.",
+  "titulo": "Bolim Games: juegos para iPhone", "desc": "Cotton Rush, TidyGO! y Koi Blast!, los juegos de Bolim Games para iPhone. Soporte y política de privacidad.",
+  "abre": "Tres juegos para iPhone: uno lleno de dulces, uno lleno de desorden y uno lleno de carpas.",
   "breve": "Muy pronto para iPhone.",
   "cr": "Tilo encontró un hilo rosa y quiere saber dónde termina. Cambia los dulces de lugar, junta tres iguales y ábrete camino.",
   "siga": ["Sigue el", "hilo rosa"],
@@ -251,6 +251,7 @@ def moldura(l, pag, titulo, corpo, r):
 <a href="suporte.html">{t['suporte']}</a>
 <a href="privacidade-cotton-rush.html">{t['priv']}: Cotton Rush</a>
 <a href="privacidade-tidygo.html">{t['priv']}: TidyGO!</a>
+<a href="privacidade-koi-blast.html">{t['priv']}: Koi Blast!</a>
 <small>{t['direitos']} {t['marcas']}</small>
 </footer>
 </body>
@@ -317,6 +318,12 @@ def inicio(l, r):
 <ul>{telas([f'tg-{k}-{tl}' for k in ('garagem', 'piscina', 'cozinha', 'cafeteria')], t['alt_tg'])}</ul>
 {atalhos('tidygo')}
 </section>
+<section class="kb">
+<span class="ancora" id="koi-blast"></span>
+<h2>{img(r, 'kb-logo', 'Koi Blast!')}</h2><p>{t['kb']}</p><p class="breve">{t['breve']}</p>
+<ul>{telas([f'kb-{k}-{l}' for k in ('bambu', 'cerejeiras', 'outono', 'colecao')], t['alt_kb'])}</ul>
+{atalhos('koi-blast')}
+</section>
 <section class="ajuda">
 <h2>{t['ajuda_h']}</h2>
 <p>{t['ajuda_p']}</p>
@@ -343,8 +350,9 @@ def suporte(l, r):
 <p>{t['sup_diz']}</p><ul>{''.join(f'<li>{i}</li>' for i in t['sup_l'])}</ul>
 <h2 class="jogo-ajuda" id="cotton-rush">{img(r, 'cr-icone', '')}Cotton Rush</h2>{faq(t['faq_cr'])}
 <h2 class="jogo-ajuda" id="tidygo">{img(r, 'tg-icone', '')}TidyGO!</h2>{faq(t['faq_tg'])}
+<h2 class="jogo-ajuda" id="koi-blast">{img(r, 'kb-icone', '')}Koi Blast!</h2>{faq(t['faq_kb'])}
 <h2>{t['priv']}</h2>
-<p><a href="privacidade-cotton-rush.html">{t['pol']}: Cotton Rush</a></p><p><a href="privacidade-tidygo.html">{t['pol']}: TidyGO!</a></p>
+<p><a href="privacidade-cotton-rush.html">{t['pol']}: Cotton Rush</a></p><p><a href="privacidade-tidygo.html">{t['pol']}: TidyGO!</a></p><p><a href="privacidade-koi-blast.html">{t['pol']}: Koi Blast!</a></p>
 <p>{t['uso']}</p>
 </article>"""
 
@@ -356,12 +364,38 @@ def privacidade(l, r, chave, icone, nome):
     return f"""<article class="pagina">
 {img(r, icone, '', 'class="icone"')}
 <h1>{t['pol']}: {nome}</h1>
-<p class="data">{t['data']}</p>
+<p class="data">{t['data_kb'] if chave == 'p_kb' else t['data']}</p>
 <p class="resumo">{resumo}</p>
 {corpo}
 <h2>{t['contato']}</h2><p>Bolim Games</p>{mail(t)}
 </article>"""
 
+
+# Koi Blast!: textos dos três idiomas
+KB = {
+"pt": {
+  "data_kb": 'Atualizada em 25 de dezembro de 2026.',
+  "kb": 'As carpas nadam soltas e nunca param. Espere a hora certa, toque e veja cada uma disparar até a flor da sua família.',
+  "alt_kb": ['Lago no bambuzal com carpas de várias cores', 'Lago das cerejeiras com carpas escondidas no fundo', 'Lago de outono com carpas dormindo sob folhas', 'Coleção com as carpas que moram no lago'],
+  "faq_kb": [('Onde fica salvo o meu progresso?', 'No seu iPhone. O Koi Blast! não tem conta: se você apagar o jogo, as fases e as carpas vão junto. Um backup do iPhone pode guardar uma cópia.'), ('Como apago meus dados?', 'No jogo, abra Ajustes e toque em Apagar meu progresso. Apagar o app também remove tudo do aparelho.'), ('Preciso ver anúncio para ganhar?', 'Não. Toda fase pode ser vencida sem ajuda. Os vídeos são opcionais e dão uma ajuda extra ou deixam continuar a partida.'), ('Como mudo o idioma?', 'Em Ajustes, escolha português, inglês ou espanhol.')],
+  "p_kb": ('O Koi Blast! não tem cadastro e não pede nome, idade, foto, contato nem localização. O que você faz no jogo fica no seu iPhone. O jogo é grátis e mostra anúncios do Google.', [('O que fica no aparelho', ['Fases, estrelas, carpas da coleção, partida em andamento e ajustes. Nada disso é enviado para nós.']), ('Anúncios', ['O jogo mostra anúncios do Google (AdMob): uma faixa durante a fase e vídeos que você escolhe ver. O Google pode usar dados do aparelho, como o endereço IP e identificadores, para mostrar e medir anúncios. Onde a lei pede, o jogo pergunta antes, e você muda a escolha em Ajustes.', 'Os anúncios são limitados aos indicados para todas as idades.']), ('Permissões e compras', ['O jogo não pede acesso a câmera, microfone, fotos, contatos nem localização, e não vende nada.'])]),
+},
+"en": {
+  "data_kb": 'Updated December 25, 2026.',
+  "kb": "The koi swim free and never stop. Wait for the right moment, tap, and watch each one dash to its family's flower.",
+  "alt_kb": ['Bamboo pond with koi of many colours', 'Cherry blossom pond with koi hidden in the deep', 'Autumn pond with koi asleep under lily pads', 'Collection of the koi living in the pond'],
+  "faq_kb": [('Where is my progress saved?', 'On your iPhone. Koi Blast! has no account: if you delete the game, your levels and koi go with it. An iPhone backup may keep a copy.'), ('How do I delete my data?', 'In the game, open Settings and tap Erase my progress. Deleting the app also removes everything from the device.'), ('Do I have to watch ads to win?', 'No. Every level can be won without help. Videos are optional: they give extra help or let you continue a round.'), ('How do I change the language?', 'In Settings, choose Portuguese, English or Spanish.')],
+  "p_kb": ('Koi Blast! has no sign-up and does not ask for your name, age, photos, contacts or location. What you do in the game stays on your iPhone. The game is free and shows Google ads.', [('What stays on the device', ['Levels, stars, koi in your collection, the round in progress and settings. None of it is sent to us.']), ('Ads', ['The game shows Google ads (AdMob): a banner during levels and videos you choose to watch. Google may use device data, such as the IP address and identifiers, to show and measure ads. Where the law requires it, the game asks first, and you can change your choice in Settings.', 'Ads are limited to those suitable for all ages.']), ('Permissions and purchases', ['The game does not ask for access to the camera, microphone, photos, contacts or location, and it sells nothing.'])]),
+},
+"es": {
+  "data_kb": 'Actualizada el 25 de diciembre de 2026.',
+  "kb": 'Las carpas nadan sueltas y nunca paran. Espera el momento justo, toca y mira cómo cada una sale disparada hacia la flor de su familia.',
+  "alt_kb": ['Estanque de bambú con carpas de varios colores', 'Estanque de cerezos con carpas escondidas en el fondo', 'Estanque de otoño con carpas dormidas bajo hojas', 'Colección de las carpas que viven en el estanque'],
+  "faq_kb": [('¿Dónde se guarda mi progreso?', 'En tu iPhone. Koi Blast! no tiene cuenta: si borras el juego, los niveles y las carpas se van con él. Una copia de seguridad del iPhone puede guardar una copia.'), ('¿Cómo borro mis datos?', 'En el juego, abre Ajustes y toca Borrar mi progreso. Borrar la app también elimina todo del dispositivo.'), ('¿Tengo que ver anuncios para ganar?', 'No. Todos los niveles se pueden ganar sin ayuda. Los videos son opcionales: dan ayuda extra o dejan continuar la partida.'), ('¿Cómo cambio el idioma?', 'En Ajustes, elige portugués, inglés o español.')],
+  "p_kb": ('Koi Blast! no tiene registro y no pide nombre, edad, fotos, contactos ni ubicación. Lo que haces en el juego se queda en tu iPhone. El juego es gratis y muestra anuncios de Google.', [('Qué se queda en el dispositivo', ['Niveles, estrellas, carpas de la colección, la partida en curso y los ajustes. Nada de eso se nos envía.']), ('Anuncios', ['El juego muestra anuncios de Google (AdMob): una franja durante el nivel y videos que tú eliges ver. Google puede usar datos del dispositivo, como la dirección IP e identificadores, para mostrar y medir anuncios. Donde la ley lo exige, el juego pregunta antes, y puedes cambiar tu elección en Ajustes.', 'Los anuncios se limitan a los aptos para todas las edades.']), ('Permisos y compras', ['El juego no pide acceso a la cámara, el micrófono, las fotos, los contactos ni la ubicación, y no vende nada.'])]),
+},
+}
+for l in T: T[l].update(KB[l])
 
 assert all(T[l].keys() == T["pt"].keys() for l in T), "falta texto em algum idioma"
 for l in T:
@@ -373,8 +407,9 @@ for l in T:
         "suporte": (f"{t['sup_h']} | Bolim Games", suporte(l, r)),
         "privacidade-cotton-rush": (f"{t['pol']}: Cotton Rush | Bolim Games", privacidade(l, r, "p_cr", "cr-icone", "Cotton Rush")),
         "privacidade-tidygo": (f"{t['pol']}: TidyGO! | Bolim Games", privacidade(l, r, "p_tg", "tg-icone", "TidyGO!")),
+        "privacidade-koi-blast": (f"{t['pol']}: Koi Blast! | Bolim Games", privacidade(l, r, "p_kb", "kb-icone", "Koi Blast!")),
     }
     for n in PAG:
         with open(os.path.join(AQUI, "" if l == "pt" else l, n + ".html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(moldura(l, n, paginas[n][0], paginas[n][1], r))
-print("12 páginas prontas")
+print("15 páginas prontas")

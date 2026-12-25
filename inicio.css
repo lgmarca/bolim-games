@@ -121,3 +121,10 @@ html:not([data-mov=on]) :is(.leque,.fita) li{flex:0 0 clamp(14rem,20vw,18rem)}
  [data-mov=on] .vez{width:100%;top:5.5rem;bottom:auto}
  [data-mov=on] .tabuleiro{left:0;right:0;margin:auto;width:min(86vw,46svh);translate:0 12svh}
 }
+
+/* 5. Koi Blast! */
+.kb{position:relative;background:#0e6f83;color:#fff;--fundo:#0a3440;padding:clamp(3.5rem,8vw,7rem) var(--lado);display:grid;justify-items:center;text-align:center}
+.kb h2{width:min(80%,24rem);margin-bottom:1.5rem}.kb>p{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:34rem;text-wrap:balance}.kb .breve{font-weight:700;margin-top:.75rem}
+.kb ul{list-style:none;padding:0;margin:3rem 0 2.5rem;display:grid;grid-template-columns:repeat(4,minmax(0,17rem));gap:1.5rem}.kb li img{border-radius:1.6rem;width:100%}
+@media(max-width:760px){.kb ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}}
+.kb .botao.claro{background:#fff;color:#0a3440}
