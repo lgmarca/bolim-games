@@ -1,6 +1,7 @@
 # © 2026 Bolim Games. Monta as 15 páginas (pt na raiz, en/ e es/). Uso: python -I gerar.py
 # Os textos ficam só aqui; o movimento da página inicial fica em movimento.js, doces.js e inicio.css. Depois de mudar um texto, rodar e conferir no navegador.
 import os
+import re
 from html import escape
 from PIL import Image
 
@@ -16,11 +17,11 @@ GOOGLE_PRAZOS = "https://policies.google.com/technologies/retention?hl="
 
 # objeto: x%, y%, largura (vw), giro, e posição no celular (None = só na tela larga)
 COISAS = [
-    ("algodao", 11, 25, 5.6, -8, 17, 15), ("pato", 25, 13, 5.4, 6, 50, 9), ("coracao", 40, 19, 4.6, -10, None, None),
-    ("foguete", 57, 13, 4.2, 14, 83, 16), ("bola", 73, 20, 5.6, 0, 80, 77), ("laco", 89, 17, 4.4, 12, None, None),
-    ("raposa", 7, 56, 5.8, -4, 15, 80), ("suspiro", 18, 81, 4.6, 8, 14, 31), ("livro", 33, 86, 5.4, -6, 40, 91),
-    ("gomo", 49, 82, 4.4, 10, 62, 79), ("chaleira", 64, 87, 5.4, 4, None, None), ("morango", 80, 80, 4.4, 12, 86, 33),
-    ("bota", 93, 55, 4.8, 8, None, None), ("rosquinha", 91, 86, 5.2, -12, None, None), ("amora", 5, 88, 4.2, -6, None, None),
+    ("algodao", 5, 12, 5.6, -8, 15, 8), ("pato", 12, 30, 5.4, 6, 50, 9), ("coracao", 12, 66, 4.6, -10, None, None),
+    ("foguete", 95, 12, 4.2, 14, 83, 16), ("bola", 88, 30, 5.6, 0, 80, 77), ("laco", 95, 47, 4.4, 12, None, None),
+    ("raposa", 5, 49, 5.8, -4, 15, 80), ("suspiro", 18, 81, 4.6, 8, 9, 63), ("livro", 33, 86, 5.4, -6, 40, 91),
+    ("gomo", 49, 82, 4.4, 10, 62, 79), ("chaleira", 64, 87, 5.4, 4, None, None), ("morango", 80, 80, 4.4, 12, 91, 63),
+    ("bota", 88, 64, 4.8, 8, None, None), ("rosquinha", 91, 86, 5.2, -12, None, None), ("amora", 5, 88, 4.2, -6, None, None),
 ]
 
 # Trilha do fio rosa medida na arte do mapa: posição de 0 a 1 na largura, a cada 50 px de altura.
@@ -238,14 +239,15 @@ def moldura(l, pag, titulo, corpo, r):
 <title>{titulo}</title>
 <meta name="description" content="{escape(t['desc'])}">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="{r}img/cr-icone.webp" type="image/webp">
+<link rel="icon" href="{r}img/bolim-icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{r}img/bolim-180.png">
 {alt}
 <link rel="stylesheet" href="{r}estilo.css">{cabeca}
 </head>
 <body>
 <a class="pula" href="#conteudo">{t['pula']}</a>
 <header class="topo">
-<a class="marca" href="index.html">Bolim Games</a>
+<a class="marca" href="index.html"><img src="{r}img/bolim.svg" width="1034" height="488" alt="Bolim Games"></a>
 <a class="ir so-largo" href="index.html#jogos">{t['jogos']}</a>
 <a class="ir" href="suporte.html">{t['suporte']}</a>
 <nav class="idiomas" aria-label="{t['idioma']}">{idi}</nav>
@@ -276,14 +278,23 @@ def onda(cls):
     return f'<svg class="{cls}" viewBox="0 0 2400 92" preserveAspectRatio="none" aria-hidden="true"><path class="tras" d="{d}"/><path d="{d}"/></svg>'
 
 
+def logo():
+    """Logo da marca com as letras soltas, para a entrada animada. Os traços saem do arquivo original, sem retoque."""
+    with open(os.path.join(AQUI, "img", "bolim.svg"), encoding="utf-8") as f:
+        p = [re.sub(r' id="\w+"', "", x) for x in re.findall(r"<path.*?/>", f.read())]
+    assert len(p) == 11, "logo diferente do esperado"
+    letras = [p[0], p[1], p[2], p[3] + p[4], *p[5:]]  # o ponto laranja anda junto com o i
+    g = [f'<g class="letra" style="--i:{i}">{x}</g>' for i, x in enumerate(letras)]
+    linha = lambda y, h, x: f'<svg y="{y}" width="1034" height="{h}" viewBox="0 {y} 1034 {h}">{"".join(x)}</svg>'
+    return f'<svg viewBox="0 0 1034 488" aria-hidden="true">{linha(-60, 432, g[:5])}{linha(376, 124, g[5:])}</svg>'
+
+
 def inicio(l, r):
     t = T[l]
     coisas = ""
     for n, x, y, w, g, mx, my in COISAS:
         cel = f"--mx:{mx}%;--my:{my}%;" if mx else ""
         coisas += img(r, "o-" + n, "", f'class="coisa{"" if mx else " so-largo"}" draggable="false" style="--x:{x}%;--y:{y}%;--r:{g}deg;{cel}"') + "\n"
-    i = iter(range(20))
-    titulo = "".join(f'<span class="linha" aria-hidden="true">{"".join(f'<span class="letra" style="--i:{next(i)}">{c}</span>' for c in p)}</span>' for p in ("Bolim", "Games"))
     corda = '<path class="corda" d="M0 46H4000"/><path class="volta" d="M0 46H4000"/>'
     mapa = "".join(img(r, f"mapa-{k}", "", f'srcset="{r}img/mapa-{k}-720.webp 720w, {r}img/mapa-{k}.webp 1179w" sizes="100vw" decoding="async"') for k in range(3))
     chuva = "".join(img(r, "p-" + n, "", f'data-k="{k}" style="left:{x}%;width:{w}vmin;{f"filter:blur({b}px)" if b else ""}"') for n, x, w, k, b in (("coracao", 6, 16, 1, 0), ("gomo", 82, 26, 1.6, 3), ("suspiro", 24, 13, .9, 0), ("laco", 90, 17, 1.1, 0), ("amora", -6, 30, 1.8, 4), ("caramelo", 70, 13, .9, 0), ("coracao", 86, 22, 1.4, 2)))
@@ -296,7 +307,7 @@ def inicio(l, r):
     telas = lambda ns, alts: "".join(f"<li>{img(r, n, a, 'loading=lazy decoding=async')}</li>" for n, a in zip(ns, alts))
     atalhos = lambda p: f'<div class="atalhos"><a class="botao" href="suporte.html#{p}">{t["suporte"]}</a><a class="botao claro" href="privacidade-{p}.html">{t["priv"]}</a></div>'
     return f"""<section class="abre">
-<div><h1 aria-label="Bolim Games">{titulo}</h1><p>{t['abre']}</p></div>
+<div><h1 aria-label="Bolim Games">{logo()}</h1><p>{t['abre']}</p></div>
 {coisas}<svg class="fio-chao" aria-hidden="true">{corda}</svg>
 </section>
 <section class="cena cr">

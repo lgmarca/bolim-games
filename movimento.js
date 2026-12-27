@@ -32,11 +32,11 @@
     const soma = el => { let x = 0, y = 0; for (let e = el; e && e !== area; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
     const mede = () => {
       L = area.clientWidth; A = area.clientHeight; chao = A - 34;
-      const c = document.createElement('canvas').getContext('2d');
-      blocos = $$('.letra').map(el => {
-        const r = soma(el); c.font = getComputedStyle(el).font; const m = c.measureText(el.textContent);
-        const base = r.y + (r.h - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
-        return { x: r.x, y: base - m.actualBoundingBoxAscent, w: r.w, h: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent };
+      // Medida do traço, sem a animação de entrada (que anda no grupo .letra, não no traço).
+      const r = soma($('.abre h1')), z = r.w / 1034;
+      blocos = $$('.letra path').map(el => {
+        const b = el.getBBox(), m = el.transform.baseVal.consolidate().matrix;
+        return { x: r.x + (m.e + b.x * m.a) * z, y: r.y + (m.f + b.y * m.d) * z, w: b.width * m.a * z, h: b.height * m.d * z };
       });
       const p = soma($('.abre p')); blocos.push({ x: p.x, y: p.y + 4, w: p.w, h: p.h - 8 });
       svg.setAttribute('viewBox', `0 0 ${L} 80`);

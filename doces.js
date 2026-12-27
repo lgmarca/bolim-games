@@ -155,7 +155,7 @@ class Doces {
     if (this.cursor >= 0) { x.strokeStyle = '#00694f'; x.lineWidth = 4; x.strokeRect(this.cursor % 7 * u + 2, Math.floor(this.cursor / 7) * u + 2, u - 4, u - 4); }
     const cor = ['#e0203f', '#ff9d1e', '#5fd12f', '#1e78ee', '#a05be8', '#a85d22'];
     for (const f of this.faiscas) { x.globalAlpha = 1 - f.t / 0.6; x.fillStyle = cor[f.k]; x.beginPath(); x.arc(f.x * u, f.y * u, f.r * u, 0, 7); x.fill(); }
-    x.textAlign = 'center'; x.font = `700 ${u * 0.62}px Bricolage, sans-serif`; x.lineJoin = 'round';
+    x.textAlign = 'center'; x.font = `700 ${u * 0.62}px Inter, Arial, sans-serif`; x.lineJoin = 'round';
     for (const f of this.textos) { x.globalAlpha = Math.min(1, (0.9 - f.t) * 3); x.lineWidth = u * 0.16; x.strokeStyle = '#fff'; x.fillStyle = '#6b1236'; const y = (f.y - f.t * 0.9) * u; x.strokeText(f.s, f.x * u, y); x.fillText(f.s, f.x * u, y); }
     x.globalAlpha = 1;
   }

@@ -1,20 +1,22 @@
-@font-face{font-family:Bricolage;src:url(fonte/bricolage-bold.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--tinta:#3a1b3d;--suave:#6a5070;--rosa:#ffcfdc;--rosa-tinta:#6b1236;--sol:#ffc53a;--sol-tinta:#45203f;--verde:#00694f;--lado:clamp(1.25rem,5vw,5rem);color-scheme:light}
+@font-face{font-family:Inter;src:url(fonte/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonte/inter-700.woff2) format("woff2");font-weight:700;font-display:swap}
+/* Cores e letra da marca: manual em lgmarca/bolim-marca. Laranja só em pequenos destaques, nunca em texto sobre branco (pouco contraste). */
+:root{--tinta:#030b2d;--suave:#4b5270;--laranja:#ff6424;--topo:5.85rem;--rosa:#ffcfdc;--rosa-tinta:#6b1236;--sol:#ffc53a;--sol-tinta:#45203f;--verde:#00694f;--lado:clamp(1.25rem,5vw,5rem);color-scheme:light}
 *{box-sizing:border-box;margin:0}
-html{font:100%/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-text-size-adjust:100%}
+html{font:100%/1.5 Inter,Arial,sans-serif;scroll-behavior:smooth;scroll-padding-top:calc(var(--topo) + 1rem);-webkit-text-size-adjust:100%}
 body{color:var(--tinta);background:#fff;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:.2em}
 :focus-visible{outline:3px solid var(--verde);outline-offset:3px;border-radius:.4rem}
-h1,h2,h3,.marca{font-family:Bricolage,system-ui,sans-serif;font-weight:700;text-wrap:balance}
+h1,h2,h3{font-weight:700;text-wrap:balance}
 .pula{position:absolute;left:-99rem}.pula:focus{left:1rem;top:1rem;z-index:20;background:#fff;padding:.75rem 1rem}
 
-.topo{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:.25rem 1.25rem;padding:.5rem var(--lado);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+.topo{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:.25rem 1.25rem;min-height:var(--topo);padding:.5rem var(--lado);background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
 .topo a{display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none;font-weight:600;white-space:nowrap}
 .topo a:active{opacity:.55}
-.topo .marca{font-size:1.2rem;letter-spacing:-.01em;margin-right:auto}
+.topo .marca{margin-right:auto}.topo .marca img{width:9rem}
 .idiomas{display:flex}.idiomas a{min-width:2.75rem;justify-content:center;color:var(--suave)}
-.idiomas a[aria-current]{color:var(--tinta);text-decoration:underline;text-decoration-thickness:2px}
+.idiomas a[aria-current]{color:var(--tinta);text-decoration:underline;text-decoration-color:var(--laranja);text-decoration-thickness:3px}
 
 .atalhos{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
 .botao{display:inline-flex;align-items:center;min-height:3rem;padding:.6rem 1.35rem;border-radius:99rem;background:var(--fundo);color:#fff;font-weight:700;text-decoration:none;transition:transform .1s ease-out}
@@ -35,7 +37,7 @@ footer small{font-size:.85rem;flex-basis:100%;max-width:60rem}
 .pagina p,.pagina li{font-size:1.06rem;line-height:1.6}.pagina p+p,.pagina .correio+p{margin-top:.75rem}
 .pagina ul{padding-left:1.2rem;margin-top:.5rem}
 .pagina .resumo{font-size:1.25rem;line-height:1.5;margin-top:1.5rem}
-details{border-top:1px solid #e4dbe6}details:last-of-type{border-bottom:1px solid #e4dbe6}
+details{border-top:1px solid #dcdfe8}details:last-of-type{border-bottom:1px solid #dcdfe8}
 summary{cursor:pointer;font-weight:650;font-size:1.06rem;padding:1rem 0;min-height:2.75rem}
 details p{padding:0 0 1.15rem;max-width:40rem}
 .jogo-ajuda{display:flex;align-items:center;gap:.8rem}.pagina h2.jogo-ajuda{margin-bottom:1rem}.jogo-ajuda img{width:2.75rem;border-radius:.65rem}
@@ -44,7 +46,7 @@ details p{padding:0 0 1.15rem;max-width:40rem}
  .topo{column-gap:.6rem}.idiomas a{min-width:2.5rem}
  .topo .so-largo{display:none}
 }
-@media (max-width:23rem){.topo{padding-inline:.9rem;column-gap:.25rem}.topo .marca{font-size:1.05rem}.idiomas a{min-width:2.1rem}}
+@media (max-width:23rem){.topo{padding-inline:.9rem;column-gap:.25rem}.topo .ir{display:none}.idiomas a{min-width:2.75rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.botao{transition:none}.botao:active{transform:none;opacity:.7}}
 @media (prefers-reduced-transparency:reduce){.topo{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-contrast:more){.topo{background:#fff;border-bottom:1px solid}.botao.claro{background:#fff;border:2px solid}}

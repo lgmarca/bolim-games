@@ -1,16 +1,19 @@
 /* Página inicial. Sem marca = parada (sem JavaScript ou com movimento desligado). [data-mov=on] = cenas presas à rolagem. */
-.mov{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:12;display:inline-flex;align-items:center;gap:.6rem;min-height:3rem;min-width:3rem;justify-content:center;padding:0 1.2rem;border:0;border-radius:99rem;background:var(--tinta);color:#fff;font:700 1rem/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(58,27,61,.28)}
+.mov{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:12;display:inline-flex;align-items:center;gap:.6rem;min-height:3rem;min-width:3rem;justify-content:center;padding:0 1.2rem;border:0;border-radius:99rem;background:var(--tinta);color:#fff;font:700 1rem/1 Inter,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(3,11,45,.28)}
 .mov[hidden]{display:none}.mov:active{transform:scale(.96)}
 .mov svg{width:1rem;height:1rem;fill:currentColor}
-[data-mov=on] .mov{padding:0;background:rgba(58,27,61,.78)}
+[data-mov=on] .mov{padding:0;background:rgba(3,11,45,.78)}
 [data-mov=on] .mov span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 [data-mov=on] .mov .toca,[data-mov=off] .mov .para{display:none}
 [data-mov=on]{scroll-behavior:auto}
 
 /* 1. abertura */
-.abre{position:relative;height:calc(100svh - 3.75rem);min-height:34rem;overflow:hidden;display:grid;place-items:center;text-align:center;padding:0 var(--lado) 12vh}
-.abre h1{font-size:clamp(4.3rem,15.5vw,13rem);line-height:.84;letter-spacing:-.045em}
-.linha{display:block;white-space:nowrap}.letra{display:inline-block}
+.abre{position:relative;height:calc(100svh - var(--topo));min-height:34rem;overflow:hidden;display:grid;place-items:center;text-align:center;padding:0 var(--lado) 12vh}
+/* Sobra dos lados um vão maior que um objeto: sem ele, no celular, tudo empilha sobre o logo. */
+.abre h1{width:min(100vw - 7.6rem,46rem,82svh);margin:auto}
+@media (min-width:52.01rem){html:not([data-mov=on]) .abre h1{width:min(100vw - 24rem,46rem,82svh)}}
+.abre h1>svg{display:block;width:100%;height:auto;overflow:visible}
+.letra{transform-box:fill-box;transform-origin:50% 50%}
 .abre p{font-size:clamp(1.1rem,2vw,1.45rem);line-height:1.4;max-width:27rem;margin:1.75rem auto 0;text-wrap:balance}
 .coisa{position:absolute;left:0;top:0;width:clamp(4.4rem,8.4vw,8.4rem);aspect-ratio:1;object-fit:contain;cursor:grab;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;touch-action:pan-y;z-index:2}
 [data-mov=on] .coisa{will-change:transform;transform:translateY(-20rem)}
@@ -19,8 +22,7 @@ html:not([data-mov=on]) .coisa{left:var(--x);top:var(--y);translate:-50% -50%;ro
 .fio-chao{position:absolute;left:0;bottom:0;width:100%;height:80px;overflow:visible;z-index:1}
 .corda{fill:none;stroke:#b83a80;stroke-width:13;stroke-linecap:round}
 .volta{fill:none;stroke:#f39cc6;stroke-width:9;stroke-dasharray:4 11}
-@keyframes sobe{from{transform:translateY(1.1em) rotate(14deg)}}
-[data-mov=on] .linha{overflow:clip;overflow-clip-margin:.2em;padding:0 .05em}
+@keyframes sobe{from{transform:translateY(125%) rotate(14deg)}}
 [data-mov=on] .letra{animation:sobe .9s calc(var(--i)*55ms) linear(0,.36 12%,.74 24%,1.02 38%,1.09 48%,1.06 60%,1 78%,1) backwards}
 
 /* 2. Cotton Rush */
@@ -38,12 +40,12 @@ html:not([data-mov=on]) .anda{left:50%;top:9rem}
 .placa{background:#fff6e3;border-radius:2rem;padding:clamp(1.25rem,2.4vw,2.25rem);width:min(27rem,calc(100vw - 2.5rem));font-size:clamp(1.05rem,1.4vw,1.2rem)}
 .placa h2 img{width:min(100%,20rem);margin:0 auto 1rem}
 .placa .breve{font-weight:700;margin-top:.6rem}
-.numeros{font-family:Bricolage,system-ui,sans-serif;font-weight:700;font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.1;letter-spacing:-.02em}
+.numeros{font-weight:700;font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.1;letter-spacing:-.02em}
 .numeros b{display:block;font-size:3em;line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .vez{text-align:center;padding:0 var(--lado)}
 .vez h3{font-size:clamp(2.6rem,6.4vw,6rem);line-height:.95;letter-spacing:-.04em}
 .vez p{font-size:clamp(1.05rem,1.5vw,1.25rem);max-width:22rem;margin:.9rem auto 0;text-wrap:balance}
-.vez .pontos{font-weight:700}.pontos b{font-family:Bricolage,system-ui,sans-serif;font-size:1.7em;font-variant-numeric:tabular-nums}
+.vez .pontos{font-weight:700}.pontos b{font-size:1.7em;font-variant-numeric:tabular-nums}
 .tabuleiro{width:min(86vw,50svh,34rem);aspect-ratio:1;border-radius:28px;touch-action:none;cursor:pointer}
 .pecas{display:none}
 html:not([data-mov]) .tabuleiro,html:not([data-mov]) .vez{display:none}
@@ -55,7 +57,7 @@ html:not([data-mov]) .tabuleiro,html:not([data-mov]) .vez{display:none}
 [data-mov=on] .mapa{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 [data-mov=on] .anda{will-change:transform}
 [data-mov=on] .frase{display:block}
-.frase span{position:absolute;left:50%;top:50%;font:700 clamp(2.8rem,8.6vw,8rem)/1 Bricolage,system-ui,sans-serif;letter-spacing:-.045em;color:var(--tinta);white-space:nowrap}
+.frase span{position:absolute;left:50%;top:50%;font:700 clamp(2.8rem,8.6vw,8rem)/1 Inter,Arial,sans-serif;letter-spacing:-.045em;color:var(--tinta);white-space:nowrap}
 [data-mov=on] .chuva{display:block}
 .chuva img{position:absolute;top:0;visibility:hidden;will-change:transform}
 [data-mov=on] .placa{position:absolute;top:0;bottom:0;margin:auto 0;height:fit-content;visibility:hidden}
@@ -89,7 +91,7 @@ html:not([data-mov=on]) :is(.leque,.fita) li{flex:0 0 clamp(14rem,20vw,18rem)}
 .caixas>div{width:min(28vw,24svh,14rem);aspect-ratio:6/5;position:relative;transform-origin:50% 100%}
 [data-mov=on] .atras{display:block}
 .caixa img{clip-path:inset(24% 0 0 0)}
-.caixa p{position:absolute;inset:34% 8% 10%;display:grid;place-content:center;justify-items:center;gap:.15em;font:700 clamp(.95rem,1.9vw,1.4rem)/1 Bricolage,system-ui,sans-serif}
+.caixa p{position:absolute;inset:34% 8% 10%;display:grid;place-content:center;justify-items:center;gap:.15em;font:700 clamp(.95rem,1.9vw,1.4rem)/1 Inter,Arial,sans-serif}
 .caixa b{background:var(--verde);color:#fff;border-radius:99rem;padding:.3em .8em;font-size:.9em;font-variant-numeric:tabular-nums}
 .caixa.cheia b{background:#fff;color:var(--verde)}
 [data-mov=on] .festa{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
@@ -113,7 +115,7 @@ html:not([data-mov=on]) :is(.leque,.fita) li{flex:0 0 clamp(14rem,20vw,18rem)}
 
 @media (max-width:52rem){
  html:not([data-mov=on]) .so-largo{display:none}
- .coisa{width:3.7rem}.abre p{max-width:15rem}
+ .coisa{width:3.7rem}.abre p{max-width:min(15rem,100vw - 7.6rem)}
  html:not([data-mov=on]) .coisa{left:var(--mx,var(--x));top:var(--my,var(--y))}
  .abre{padding-bottom:20vh}
  [data-mov=on] .placa,[data-mov=on] .placa:nth-of-type(odd),[data-mov=on] .placa.dir{left:1.25rem;right:1.25rem;width:auto;top:5rem;bottom:auto;margin:0;text-align:center;padding:1.1rem 1.25rem}
@@ -121,6 +123,9 @@ html:not([data-mov=on]) :is(.leque,.fita) li{flex:0 0 clamp(14rem,20vw,18rem)}
  [data-mov=on] .vez{width:100%;top:5.5rem;bottom:auto}
  [data-mov=on] .tabuleiro{left:0;right:0;margin:auto;width:min(86vw,46svh);translate:0 12svh}
 }
+
+/* Tela pequena: o topo com o logo sobe junto com a página, para não cobrir as cenas. */
+@media (max-width:52rem),(max-height:34rem){.topo{position:relative}}
 
 /* 6. Koi Blast!: sem .vivo (movimento desligado ou sem WebGL) = lago parado */
 .kb{--fundo:#fff;color:#fff;overflow-x:clip}
@@ -137,11 +142,11 @@ html:not([data-mov=on]) :is(.leque,.fita) li{flex:0 0 clamp(14rem,20vw,18rem)}
 .cena.kb.vivo{padding:0;margin-top:-1px;background:#0f5f70}
 .vivo .lago{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;outline-offset:-6px}
 .vivo .espera,.vivo .passeio{display:block}
-.espera{position:absolute;left:50%;top:52%;translate:-50% -50%;width:min(52vmin,24rem);text-align:center;font:700 clamp(1.7rem,6vmin,3.6rem)/1.02 Bricolage,system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance;text-shadow:0 2px 18px #03252caa}
+.espera{position:absolute;left:50%;top:52%;translate:-50% -50%;width:min(52vmin,24rem);text-align:center;font:700 clamp(1.7rem,6vmin,3.6rem)/1.02 Inter,Arial,sans-serif;letter-spacing:-.035em;text-wrap:balance;text-shadow:0 2px 18px #03252caa}
 .vivo .nome{position:absolute;inset:3rem 0 0;align-content:center;padding-block:0;pointer-events:none;visibility:hidden}
 .vivo .nome::before,.cena.kb.vivo .vez::before{content:"";position:absolute;z-index:-1;inset:0;margin:auto;width:min(100%,60rem);height:36rem;max-height:100%;background:radial-gradient(closest-side,#04303ac7,#04303a00)}
-.passeio b{position:absolute;left:0;right:0;top:50%;padding:0 1rem;text-align:center;font:700 clamp(3.4rem,12.5vw,12rem)/.86 Bricolage,system-ui,sans-serif;letter-spacing:-.05em;text-wrap:balance;text-shadow:0 4px 34px #04202c99;visibility:hidden;will-change:transform}
-.passeio p{position:absolute;left:0;right:0;bottom:max(6svh,4.5rem);text-align:center;font:700 clamp(1.25rem,2.4vw,2rem)/1.1 Bricolage,system-ui,sans-serif;text-shadow:0 1px 12px #03202ccc;opacity:0}
+.passeio b{position:absolute;left:0;right:0;top:50%;padding:0 1rem;text-align:center;font:700 clamp(3.4rem,12.5vw,12rem)/.86 Inter,Arial,sans-serif;letter-spacing:-.05em;text-wrap:balance;text-shadow:0 4px 34px #04202c99;visibility:hidden;will-change:transform}
+.passeio p{position:absolute;left:0;right:0;bottom:max(6svh,4.5rem);text-align:center;font:700 clamp(1.25rem,2.4vw,2rem)/1.1 Inter,Arial,sans-serif;text-shadow:0 1px 12px #03202ccc;opacity:0}
 .cena.kb.vivo .vez{display:block;width:min(36vw,30rem);left:max(3vw,calc(50% - 40rem));pointer-events:none;isolation:isolate;text-shadow:0 1px 12px #03143cb0}
 .telas-kb{position:relative;background:linear-gradient(#0b2a63,#0c4a78 60%,#0e6f83);padding:clamp(2rem,4vw,3rem) var(--lado) clamp(9rem,14vw,13rem)}
 .telas-kb ul{list-style:none;padding:0;margin:0 auto 4rem;max-width:80rem;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2.6vw,2.5rem);padding-top:3rem}
