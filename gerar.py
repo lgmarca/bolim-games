@@ -40,8 +40,6 @@ T = {
   "pontos": "pontos",
   "fases": "fases em 100 capítulos",
   "caixas": ["Bolas", "Frutas", "Sapatos"],
-  "ligar": "Ligar movimento",
-  "pausar": "Parar movimento",
   "alt_tab": "Tabuleiro de doces para jogar. Use as setas para andar, Enter para pegar um doce e uma seta para trocar.",
   "tg": "Tem coisa espalhada pela casa toda. Ache as peças que combinam, encha as caixas e deixe cada lugar em ordem, da garagem à piscina.",
   "alt_cr": ["Mapa do Farol de Açúcar, perto da fase 500", "Tabuleiro da fase 60 com doces e gelos", "Mapa das Grutas de Amora, perto da fase 55"],
@@ -102,8 +100,6 @@ T = {
   "pontos": "points",
   "fases": "levels in 100 chapters",
   "caixas": ["Balls", "Fruit", "Shoes"],
-  "ligar": "Turn on motion",
-  "pausar": "Stop motion",
   "alt_tab": "Playable sweets board. Use the arrow keys to move, Enter to pick up a sweet and an arrow to swap it.",
   "tg": "There are things scattered all over the place. Find the pieces that go together, fill the boxes and tidy every room, from the garage to the pool.",
   "alt_cr": ["Sugar lighthouse map near level 500", "Level 60 board with sweets and ice", "Blackberry caves map near level 55"],
@@ -164,8 +160,6 @@ T = {
   "pontos": "puntos",
   "fases": "niveles en 100 capítulos",
   "caixas": ["Pelotas", "Frutas", "Zapatos"],
-  "ligar": "Activar movimiento",
-  "pausar": "Parar movimiento",
   "alt_tab": "Tablero de dulces para jugar. Usa las flechas para moverte, Enter para tomar un dulce y una flecha para cambiarlo.",
   "tg": "Hay cosas tiradas por toda la casa. Encuentra las piezas que van juntas, llena las cajas y ordena cada lugar, del garaje a la piscina.",
   "alt_cr": ["Mapa del faro de azúcar, cerca del nivel 500", "Tablero del nivel 60 con dulces y hielo", "Mapa de las grutas de mora, cerca del nivel 55"],
@@ -247,7 +241,7 @@ def moldura(l, pag, titulo, corpo, r):
 <body>
 <a class="pula" href="#conteudo">{t['pula']}</a>
 <header class="topo">
-<a class="marca" href="index.html"><img src="{r}img/bolim.svg" width="1034" height="488" alt="Bolim Games"></a>
+<a class="marca" href="index.html"><img src="{r}img/bolim-b.svg" width="327" height="282" alt="Bolim Games"></a>
 <a class="ir so-largo" href="index.html#jogos">{t['jogos']}</a>
 <a class="ir" href="suporte.html">{t['suporte']}</a>
 <nav class="idiomas" aria-label="{t['idioma']}">{idi}</nav>
@@ -267,10 +261,10 @@ def moldura(l, pag, titulo, corpo, r):
 """
 
 
-# Decide o movimento antes de desenhar: escolha salva da pessoa ou, sem ela, o que o aparelho pede.
+# Sempre com movimento (pedido do Lucas, 27/12/2026), mesmo com "reduzir movimento" no aparelho. Sem JavaScript, a página fica parada.
 CABECA = """
 <link rel="stylesheet" href="{r}inicio.css">
-<script>(function(d){{var m;try{{m=localStorage.getItem("mov")}}catch(e){{}}d.dataset.mov=m||(matchMedia("(prefers-reduced-motion: reduce)").matches?"off":"on")}})(document.documentElement)</script>"""
+<script>document.documentElement.dataset.mov="on"</script>"""
 
 
 def onda(cls):
@@ -363,7 +357,6 @@ def inicio(l, r):
 {mail(t)}
 <div class="atalhos" style="--fundo:var(--verde)"><a class="botao" href="suporte.html">{t['ver_sup']}</a></div>
 </section>
-<button class="mov" type="button" hidden><svg class="toca" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.500z"/></svg><svg class="para" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.500v12H3zM9.500 2H13v12H9.500z"/></svg><span class="toca">{t['ligar']}</span><span class="para">{t['pausar']}</span></button>
 <script src="{r}doces.js" defer onerror="document.documentElement.dataset.mov='off'"></script>
 <script src="{r}koi-lago.js" defer></script>
 <script src="{r}koi.js" defer></script>

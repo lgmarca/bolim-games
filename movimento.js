@@ -1,26 +1,12 @@
 // © 2026 Bolim Games. Movimento da página inicial. Tudo parte da rolagem e volta com ela: nada prende a roda do mouse.
-// data-mov="on" ou "off" é decidido no <head>: escolha salva da pessoa ou, sem ela, o pedido do aparelho.
+// data-mov="on" é posto no <head>; sem JavaScript a página fica parada.
 (() => {
   const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-  const vivo = document.documentElement.dataset.mov === 'on';
   const lim = (v, a = 0, b = 1) => Math.min(Math.max(v, a), b), mix = (a, b, t) => a + (b - a) * t;
   const suave = t => t * t * (3 - 2 * t), trecho = (v, a, b) => lim((v - a) / (b - a));
   const sorte = n => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 
-  const bt = $('.mov');
-  bt.hidden = false;
-  bt.addEventListener('click', () => {
-    try { localStorage.setItem('mov', vivo ? 'off' : 'on'); } catch { /* sem armazenamento: vale só o pedido do aparelho */ }
-    history.scrollRestoration = 'manual'; location.reload();
-  });
-
-  const tela = $('.tabuleiro'), doces = new Doces(tela, $$('.pecas img'), $('.pontos b'), vivo);
-  if (!vivo) {
-    let antes = performance.now(), roda = false;
-    const passo = t => { doces.passo(Math.min((t - antes) / 1000, 0.032)); antes = t; if (roda) requestAnimationFrame(passo); };
-    new IntersectionObserver(([e]) => { const era = roda; roda = e.isIntersecting; if (roda && !era) { antes = performance.now(); requestAnimationFrame(passo); } }).observe(tela);
-    return;
-  }
+  const tela = $('.tabuleiro'), doces = new Doces(tela, $$('.pecas img'), $('.pontos b'), true);
 
   const cenas = [];
   const cena = (el, mede, quadro) => { const c = { el, mede, quadro, topo: 0, alto: 0 }; cenas.push(c); return c; };
@@ -122,7 +108,7 @@
   {
     const el = $('.cena.cr'), palco = $('.palco', el), mundo = $('.mundo', el), mapa = $('.mapa', el), tilo = $('.anda', el), [f1, f2] = $$('.frase span', el), placas = $$('.placa', el), vez = $('.vez', el), chuva = $$('.chuva img', el), conta = $('[data-conta]', el), ancora = $('.ancora', el);
     const FIO = JSON.parse(mapa.dataset.fio), PROP = 6400 / 1179, lingua = document.documentElement.lang;
-    let L, A, mL, mA, mX, abre, viaja, fecha, alvo, aT, lado = 1, alto;
+    let L, A, mL, mA, mX, abre, viaja, fecha, alvo, aT, lado = 1, gira = 1, descansa = 0, alto;
     const fio = q => { const i = lim(q) * (FIO.length - 1), a = Math.floor(i); return mix(FIO[a], FIO[Math.min(a + 1, FIO.length - 1)], i - a) * mL; };
     const mede = () => {
       L = palco.clientWidth; A = palco.clientHeight; alto = L < 832;
@@ -146,9 +132,13 @@
       // Câmera presa no Tilo enquanto a janela é pequena; depois mostra o mapa inteiro na largura.
       const cam = v * (mA - A), foco = A * mix(0.5, alto ? 0.62 : 0.56, e), ty = cam + foco, tx = fio(ty / mA), z = mix(Math.min(L, A) * 0.2 / aT, 1, e), sx = mix(L / 2, mX + tx, e), sy = mix(A / 2 + aT * z * 0.44, foco, e);
       mapa.style.transform = `translate3d(${(sx - tx * z).toFixed(1)}px,${(sy - ty * z).toFixed(1)}px,0) scale(${z.toFixed(4)})`;
-      const anda = ty / (mL * 0.055), rumo = fio((ty + 30) / mA) - tx; if (Math.abs(rumo) > 1.5) lado += (Math.sign(rumo) - lado) * (1 - Math.exp(-dt * 9));
+      const anda = ty / (mL * 0.055), rumo = fio((ty + 30) / mA) - tx; 
+      // Virar: troca de lado de uma vez, no alto de um pulinho. A arte é de frente: espremer até zero deixava o Tilo fino como papel.
+      gira = Math.min(1, gira + dt / 0.3); descansa -= dt;
+      if (gira === 1 && descansa <= 0 && Math.abs(rumo) > 4 && Math.sign(rumo) !== lado) { lado = -lado; gira = 0; descansa = 0.6; }
+      const vira = Math.sin(gira * Math.PI), face = gira < 0.5 ? -lado : lado;
       const pulo = Math.abs(Math.sin(anda)), respira = Math.sin(agora * 3) * 0.02;
-      tilo.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) translate(-50%,-92%) translateY(${(-pulo * 16).toFixed(1)}px) rotate(${(Math.sin(anda) * 6).toFixed(2)}deg) scale(${(lado * (1 - respira + (1 - pulo) * 0.05)).toFixed(3)},${(1 + respira - (1 - pulo) * 0.05).toFixed(3)})`;
+      tilo.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) translate(-50%,-92%) translateY(${(-pulo * 16 - vira * 26).toFixed(1)}px) rotate(${(Math.sin(anda) * 6).toFixed(2)}deg) scale(${(face * (1 - respira + (1 - pulo) * 0.05 - vira * 0.12)).toFixed(3)},${(1 + respira - (1 - pulo) * 0.05 + vira * 0.08).toFixed(3)})`;
       tilo.style.opacity = 1 - f;
       chuva.forEach((d, i) => { const k = +d.dataset.k, q = trecho(v, i * 0.115, i * 0.115 + 0.34 / k); d.style.transform = `translate3d(0,${mix(A * 1.15, -A * 0.45, q).toFixed(1)}px,0) rotate(${(q * 260 * (i % 2 ? 1 : -1)).toFixed(1)}deg)`; d.style.visibility = q > 0 && q < 1 ? 'visible' : 'hidden'; });
       [[0.03, 0.14, 0.42, 0.52], [0.56, 0.66, 0.9, 1]].forEach(([a, b, c, d], i) => {

@@ -1,7 +1,7 @@
 @font-face{font-family:Inter;src:url(fonte/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url(fonte/inter-700.woff2) format("woff2");font-weight:700;font-display:swap}
 /* Cores e letra da marca: manual em lgmarca/bolim-marca. Laranja só em pequenos destaques, nunca em texto sobre branco (pouco contraste). */
-:root{--tinta:#030b2d;--suave:#4b5270;--laranja:#ff6424;--topo:5.85rem;--rosa:#ffcfdc;--rosa-tinta:#6b1236;--sol:#ffc53a;--sol-tinta:#45203f;--verde:#00694f;--lado:clamp(1.25rem,5vw,5rem);color-scheme:light}
+:root{--tinta:#030b2d;--suave:#4b5270;--laranja:#ff6424;--topo:3.85rem;--rosa:#ffcfdc;--rosa-tinta:#6b1236;--sol:#ffc53a;--sol-tinta:#45203f;--verde:#00694f;--lado:clamp(1.25rem,5vw,5rem);color-scheme:light}
 *{box-sizing:border-box;margin:0}
 html{font:100%/1.5 Inter,Arial,sans-serif;scroll-behavior:smooth;scroll-padding-top:calc(var(--topo) + 1rem);-webkit-text-size-adjust:100%}
 body{color:var(--tinta);background:#fff;overflow-x:hidden}
@@ -14,7 +14,7 @@ h1,h2,h3{font-weight:700;text-wrap:balance}
 .topo{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:.25rem 1.25rem;min-height:var(--topo);padding:.5rem var(--lado);background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
 .topo a{display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none;font-weight:600;white-space:nowrap}
 .topo a:active{opacity:.55}
-.topo .marca{margin-right:auto}.topo .marca img{width:9rem}
+.topo .marca{margin-right:auto}.topo .marca img{width:auto;height:2.4rem}
 .idiomas{display:flex}.idiomas a{min-width:2.75rem;justify-content:center;color:var(--suave)}
 .idiomas a[aria-current]{color:var(--tinta);text-decoration:underline;text-decoration-color:var(--laranja);text-decoration-thickness:3px}
 
@@ -46,7 +46,7 @@ details p{padding:0 0 1.15rem;max-width:40rem}
  .topo{column-gap:.6rem}.idiomas a{min-width:2.5rem}
  .topo .so-largo{display:none}
 }
-@media (max-width:23rem){.topo{padding-inline:.9rem;column-gap:.25rem}.topo .ir{display:none}.idiomas a{min-width:2.75rem}}
+@media (max-width:23rem){.topo{padding-inline:.9rem;column-gap:.25rem}.idiomas a{min-width:2.5rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.botao{transition:none}.botao:active{transform:none;opacity:.7}}
 @media (prefers-reduced-transparency:reduce){.topo{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-contrast:more){.topo{background:#fff;border-bottom:1px solid}.botao.claro{background:#fff;border:2px solid}}

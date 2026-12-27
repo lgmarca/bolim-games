@@ -1,10 +1,4 @@
-/* Página inicial. Sem marca = parada (sem JavaScript ou com movimento desligado). [data-mov=on] = cenas presas à rolagem. */
-.mov{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:12;display:inline-flex;align-items:center;gap:.6rem;min-height:3rem;min-width:3rem;justify-content:center;padding:0 1.2rem;border:0;border-radius:99rem;background:var(--tinta);color:#fff;font:700 1rem/1 Inter,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(3,11,45,.28)}
-.mov[hidden]{display:none}.mov:active{transform:scale(.96)}
-.mov svg{width:1rem;height:1rem;fill:currentColor}
-[data-mov=on] .mov{padding:0;background:rgba(3,11,45,.78)}
-[data-mov=on] .mov span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-[data-mov=on] .mov .toca,[data-mov=off] .mov .para{display:none}
+/* Página inicial. Sem marca = parada (sem JavaScript). [data-mov=on] = cenas presas à rolagem. */
 [data-mov=on]{scroll-behavior:auto}
 
 /* 1. abertura */
@@ -63,6 +57,7 @@ html:not([data-mov]) .tabuleiro,html:not([data-mov]) .vez{display:none}
 [data-mov=on] .placa{position:absolute;top:0;bottom:0;margin:auto 0;height:fit-content;visibility:hidden}
 [data-mov=on] .placa:nth-of-type(odd){left:max(4vw,calc(50% - 40rem))}
 [data-mov=on] .placa.dir{left:auto;right:max(4vw,calc(50% - 40rem))}
+@media (min-width:52.01rem){[data-mov=on] .placa.dir{width:19rem}[data-mov=on] .placa.dir.numeros b{font-size:2.5em}}/* estreita: não cobre o Tilo */
 [data-mov=on] .vez{position:absolute;left:0;top:0;bottom:0;width:50%;margin:auto 0;height:fit-content;opacity:0}
 [data-mov=on] .tabuleiro{position:absolute;right:max(5vw,calc(50% - 40rem));top:0;bottom:0;margin:auto 0;translate:0 1.5rem;width:min(44vw,72svh,40rem);opacity:0}
 
@@ -124,10 +119,7 @@ html:not([data-mov=on]) :is(.leque,.fita) li{flex:0 0 clamp(14rem,20vw,18rem)}
  [data-mov=on] .tabuleiro{left:0;right:0;margin:auto;width:min(86vw,46svh);translate:0 12svh}
 }
 
-/* Tela pequena: o topo com o logo sobe junto com a página, para não cobrir as cenas. */
-@media (max-width:52rem),(max-height:34rem){.topo{position:relative}}
-
-/* 6. Koi Blast!: sem .vivo (movimento desligado ou sem WebGL) = lago parado */
+/* 6. Koi Blast!: sem .vivo (sem WebGL) = lago parado */
 .kb{--fundo:#fff;color:#fff;overflow-x:clip}
 .cena.kb{background:#0f5f70 url(img/kb-lago.webp) center/cover;padding-top:6rem}
 .kb .nome{display:grid;justify-items:center;text-align:center;padding:4rem var(--lado) 6rem;isolation:isolate}
