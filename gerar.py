@@ -26,8 +26,8 @@ FIO = "[0.421,0.3941,0.3626,0.3602,0.3656,0.3716,0.3963,0.4248,0.4807,0.5153,0.5
 T = {
 "pt": {
   "jogos": "Jogos", "suporte": "Suporte", "priv": "Privacidade", "pula": "Ir para o conteúdo", "idioma": "Idioma",
-  "titulo": "Bolim Games: jogos para iPhone", "desc": "Cotton Rush, TidyGO! e Koi Blast!, os jogos da Bolim Games para iPhone. Suporte e política de privacidade.",
-  "abre": "Três jogos para iPhone: um cheio de doces, um cheio de bagunça e um cheio de carpas.",
+  "titulo": "Bolim Games: jogos para celular", "desc": "Cotton Rush, TidyGO! e Koi Blast!, os jogos da Bolim Games para celular. Suporte e política de privacidade.",
+  "abre": "Três jogos de celular: um cheio de doces, um cheio de bagunça e um cheio de carpas.",
   "breve": "Em breve para iPhone.",
   "cr": "Tilo achou um fio cor-de-rosa e quer saber onde ele termina. Troque os doces de lugar, junte três iguais e abra caminho.",
   "siga": ["Siga o", "fio rosa"],
@@ -45,10 +45,10 @@ T = {
   "tilo": "Tilo, o ratinho do Cotton Rush, de lenço verde",
   "ajuda_h": "Precisa de ajuda?", "ajuda_p": "Travou, perdeu progresso ou tem uma ideia? Escreva para a gente.",
   "ver_sup": "Ver o suporte",
-  "marcas": "iPhone e App Store são marcas da Apple Inc., registradas nos EUA e em outros países e regiões. A Bolim Games não tem ligação com a Apple.",
+  "marcas": "iPhone e App Store são marcas da Apple Inc., registradas nos EUA e em outros países e regiões. Android e Google Play são marcas da Google LLC. A Bolim Games não tem ligação com a Apple nem com o Google.",
   "direitos": "© 2026 Bolim Games. Todos os direitos reservados.",
   "sup_h": "Suporte", "sup_p": "Fale com a Bolim Games por e-mail. Serve para problema, dúvida, sugestão ou pedido sobre seus dados.",
-  "sup_diz": "Para ajudar mais rápido, conte no e-mail:", "sup_l": ["qual é o jogo;", "o modelo do iPhone e a versão do iOS;", "a fase e o que aconteceu, com uma captura da tela se puder."],
+  "sup_diz": "Para ajudar mais rápido, conte no e-mail:", "sup_l": ["qual é o jogo;", "o modelo do celular e a versão do sistema;", "a fase e o que aconteceu, com uma captura da tela se puder."],
   "assunto": "Suporte Bolim Games",
   "faq_cr": [
     ("Onde fica salvo o meu progresso?", "No seu iPhone. O Cotton Rush não tem conta nem nuvem própria: se você apagar o jogo, o progresso vai junto. Um backup do iPhone pode guardar uma cópia."),
@@ -84,12 +84,12 @@ T = {
     ("Crianças", ["O jogo não pede nome, idade, foto, contato nem localização, e não tem conversa entre jogadores. Responsáveis podem escrever para nós com qualquer dúvida."]),
     ("Seus direitos e mudanças", ["Você pode perguntar sobre seus dados ou pedir que sejam apagados pelo e-mail abaixo. Quando esta política mudar, a versão nova fica nesta página, com a data no topo."]),
   ],
-  "contato": "Contato", "uso": f"O uso dos jogos segue o <a href=\"{EULA}\">contrato padrão da Apple para apps</a>.",
+  "contato": "Contato", "uso": f"No iPhone, o uso dos jogos segue o <a href=\"{EULA}\">contrato padrão da Apple para apps</a>.",
 },
 "en": {
   "jogos": "Games", "suporte": "Support", "priv": "Privacy", "pula": "Skip to content", "idioma": "Language",
-  "titulo": "Bolim Games: games for iPhone", "desc": "Cotton Rush, TidyGO! and Koi Blast!, the Bolim Games titles for iPhone. Support and privacy policy.",
-  "abre": "Three games for iPhone: one full of sweets, one full of mess and one full of koi.",
+  "titulo": "Bolim Games: mobile games", "desc": "Cotton Rush, TidyGO! and Koi Blast!, the Bolim Games titles for phones. Support and privacy policy.",
+  "abre": "Three mobile games: one full of sweets, one full of mess and one full of koi.",
   "breve": "Coming soon for iPhone.",
   "cr": "Tilo found a pink thread and wants to know where it ends. Swap the sweets, match three alike and clear a path.",
   "siga": ["Follow the", "pink thread"],
@@ -107,10 +107,10 @@ T = {
   "tilo": "Tilo, the Cotton Rush mouse, wearing a green scarf",
   "ajuda_h": "Need a hand?", "ajuda_p": "Stuck, lost your progress or have an idea? Write to us.",
   "ver_sup": "Go to support",
-  "marcas": "iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Bolim Games is not affiliated with Apple.",
+  "marcas": "iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Android and Google Play are trademarks of Google LLC. Bolim Games is not affiliated with Apple or Google.",
   "direitos": "© 2026 Bolim Games. All rights reserved.",
   "sup_h": "Support", "sup_p": "Contact Bolim Games by email for problems, questions, suggestions or requests about your data.",
-  "sup_diz": "To help us help you faster, tell us:", "sup_l": ["which game it is;", "your iPhone model and iOS version;", "the level and what happened, with a screenshot if you can."],
+  "sup_diz": "To help us help you faster, tell us:", "sup_l": ["which game it is;", "your phone model and system version;", "the level and what happened, with a screenshot if you can."],
   "assunto": "Bolim Games support",
   "faq_cr": [
     ("Where is my progress saved?", "On your iPhone. Cotton Rush has no account and no cloud of its own: if you delete the game, your progress goes with it. An iPhone backup may keep a copy."),
@@ -146,12 +146,12 @@ T = {
     ("Children", ["The game does not ask for name, age, photo, contacts or location, and players cannot chat. Parents and guardians can write to us with any question."]),
     ("Your rights and changes", ["You can ask about your data or request its deletion at the email below. When this policy changes, the new version will be on this page, with the date at the top."]),
   ],
-  "contato": "Contact", "uso": f"Use of the games is covered by <a href=\"{EULA}\">Apple's standard app agreement</a>.",
+  "contato": "Contact", "uso": f"On iPhone, use of the games is covered by <a href=\"{EULA}\">Apple's standard app agreement</a>.",
 },
 "es": {
   "jogos": "Juegos", "suporte": "Soporte", "priv": "Privacidad", "pula": "Ir al contenido", "idioma": "Idioma",
-  "titulo": "Bolim Games: juegos para iPhone", "desc": "Cotton Rush, TidyGO! y Koi Blast!, los juegos de Bolim Games para iPhone. Soporte y política de privacidad.",
-  "abre": "Tres juegos para iPhone: uno lleno de dulces, uno lleno de desorden y uno lleno de carpas.",
+  "titulo": "Bolim Games: juegos para celular", "desc": "Cotton Rush, TidyGO! y Koi Blast!, los juegos de Bolim Games para celular. Soporte y política de privacidad.",
+  "abre": "Tres juegos para celular: uno lleno de dulces, uno lleno de desorden y uno lleno de carpas.",
   "breve": "Muy pronto para iPhone.",
   "cr": "Tilo encontró un hilo rosa y quiere saber dónde termina. Cambia los dulces de lugar, junta tres iguales y ábrete camino.",
   "siga": ["Sigue el", "hilo rosa"],
@@ -169,10 +169,10 @@ T = {
   "tilo": "Tilo, el ratoncito de Cotton Rush, con pañuelo verde",
   "ajuda_h": "¿Necesitas ayuda?", "ajuda_p": "¿Se trabó, perdiste el progreso o tienes una idea? Escríbenos.",
   "ver_sup": "Ver el soporte",
-  "marcas": "iPhone y App Store son marcas de Apple Inc., registradas en EE. UU. y en otros países y regiones. Bolim Games no está vinculada a Apple.",
+  "marcas": "iPhone y App Store son marcas de Apple Inc., registradas en EE. UU. y en otros países y regiones. Android y Google Play son marcas de Google LLC. Bolim Games no está vinculada a Apple ni a Google.",
   "direitos": "© 2026 Bolim Games. Todos los derechos reservados.",
   "sup_h": "Soporte", "sup_p": "Contacta con Bolim Games por correo para problemas, dudas, sugerencias o solicitudes sobre tus datos.",
-  "sup_diz": "Para ayudarte más rápido, cuéntanos:", "sup_l": ["qué juego es;", "el modelo de iPhone y la versión de iOS;", "el nivel y qué pasó, con una captura de pantalla si puedes."],
+  "sup_diz": "Para ayudarte más rápido, cuéntanos:", "sup_l": ["qué juego es;", "el modelo del celular y la versión del sistema;", "el nivel y qué pasó, con una captura de pantalla si puedes."],
   "assunto": "Soporte Bolim Games",
   "faq_cr": [
     ("¿Dónde se guarda mi progreso?", "En tu iPhone. Cotton Rush no tiene cuenta ni nube propia: si borras el juego, el progreso se va con él. Una copia de seguridad del iPhone puede guardarlo."),
@@ -208,7 +208,7 @@ T = {
     ("Niños", ["El juego no pide nombre, edad, foto, contactos ni ubicación, y no hay chat entre jugadores. Los responsables pueden escribirnos con cualquier duda."]),
     ("Tus derechos y cambios", ["Puedes preguntar por tus datos o pedir que se borren en el correo de abajo. Cuando esta política cambie, la nueva versión estará en esta página, con la fecha arriba."]),
   ],
-  "contato": "Contacto", "uso": f"El uso de los juegos se rige por el <a href=\"{EULA}\">contrato estándar de Apple para apps</a>.",
+  "contato": "Contacto", "uso": f"En el iPhone, el uso de los juegos se rige por el <a href=\"{EULA}\">contrato estándar de Apple para apps</a>.",
 }}
 
 
@@ -331,7 +331,7 @@ def inicio(l, r):
 <div class="palco">
 <canvas class="lago" tabindex="0" role="application" aria-label="{t['alt_lago']}"></canvas>
 <p class="espera" aria-hidden="true">{t['espera']}</p>
-<div class="nome"><h2>{img(r, 'kb-logo', 'Koi Blast!')}</h2><p>{t['kb']}</p><p class="breve">{t['breve']}</p></div>
+<div class="nome"><h2>{img(r, 'kb-logo', 'Koi Blast!')}</h2><p>{t['kb']}</p><p class="breve">{t['breve_kb']}</p></div>
 <div class="passeio">{''.join(f'<b aria-hidden="true">{n}</b>' for n in t['lagos'])}<p>{t['lagos_p']}</p></div>
 <div class="vez"><h3>{t['vez_h']}</h3><p>{t['vez_kb']}</p><p class="pontos"><b>0</b> {t['lotus']}</p></div>
 </div>
@@ -382,7 +382,11 @@ def privacidade(l, r, chave, icone, nome):
     resumo, partes = t[chave]
     corpo = "".join(f"<h2>{h}</h2>" + "".join(f"<p>{p}</p>" for p in ps) for h, ps in partes + t["p_fim"])
     if chave == "p_kb":   # o botão tem outro nome neste jogo
-        for de, para in (("Apagar meus dados", "Apagar meu progresso"), ("Delete my data", "Erase my progress")):
+        for de, para in (("Apagar meus dados", "Apagar meu progresso"), ("Delete my data", "Erase my progress"),
+                         ("Backup do iPhone", "Backup do aparelho"), ("iPhone backup", "Device backup"), ("Copia de seguridad del iPhone", "Copia de seguridad del dispositivo"),
+                         ("Se você usa o Backup do iCloud ou faz backup no computador,", "Se você usa o Backup do iCloud, o backup do Google ou faz backup no computador,"), ("na sua conta Apple ou", "na sua conta Apple, na sua conta Google ou"),
+                         ("If you use iCloud Backup or back up", "If you use iCloud Backup, Google backup or back up"), ("in your Apple account or", "in your Apple account, in your Google account or"),
+                         ("Si usas la copia en iCloud o en un ordenador,", "Si usas la copia en iCloud, la de Google o en un ordenador,"), ("en tu cuenta de Apple o", "en tu cuenta de Apple, en tu cuenta de Google o")):
             corpo = corpo.replace(de, para)
     return f"""<article class="pagina">
 {img(r, icone, '', 'class="icone"')}
@@ -398,6 +402,7 @@ def privacidade(l, r, chave, icone, nome):
 KB = {
 "pt": {
   "data_cr": 'Atualizada em 25 de dezembro de 2026.',
+  "breve_kb": 'Em breve para iPhone e Android.',
   "data_kb": 'Atualizada em 26 de dezembro de 2026.',
   "espera": 'Espere a hora certa…',
   "lagos": ['Cerejeiras', 'Lago do Outono', 'Noite de Vaga-lumes'],
@@ -407,11 +412,12 @@ KB = {
   "alt_lago": 'Lago com carpas para jogar. Use as setas para escolher uma carpa e Enter para disparar.',
   "kb": 'As carpas nadam soltas e nunca param. Espere a hora certa, toque e veja cada uma disparar até a flor da sua família.',
   "alt_kb": ['Lago no bambuzal com carpas de várias cores', 'Lago das cerejeiras com carpas escondidas no fundo', 'Lago de outono com carpas dormindo sob folhas', 'Coleção com as carpas que moram no lago'],
-  "faq_kb": [('Onde fica salvo o meu progresso?', 'No seu iPhone. O Koi Blast! não tem conta: se você apagar o jogo, as fases e as carpas vão junto. Um backup do iPhone pode guardar uma cópia.'), ('Como apago meus dados?', 'No jogo, abra Ajustes e toque em Apagar meu progresso. Apagar o app também remove tudo do aparelho.'), ('Preciso ver anúncio para ganhar?', 'Não. Toda fase pode ser vencida sem ajuda. Os vídeos são opcionais e dão uma ajuda extra ou deixam continuar a partida.'), ('Como mudo o idioma?', 'Em Ajustes, escolha português, inglês ou espanhol.')],
-  "p_kb": ('O Koi Blast! não tem cadastro e não pede nome, idade, foto, contato nem localização. O que você faz no jogo fica no seu iPhone. O jogo é grátis e mostra anúncios do Google.', [('O que fica no aparelho', ['Fases, estrelas, carpas da coleção, partida em andamento e ajustes. Nada disso é enviado para nós.']), ('Anúncios', ['O jogo mostra anúncios do Google (AdMob): uma faixa durante a fase, um anúncio de tela cheia entre algumas fases e vídeos que você escolhe ver. O Google pode usar dados do aparelho, como o endereço IP e identificadores, para mostrar e medir anúncios. Onde a lei pede, o jogo pergunta antes, e você muda a escolha em Ajustes.', 'Os anúncios são limitados aos indicados para todas as idades.']), ('Compras', ['Uma compra única e opcional, feita pela loja do aparelho, tira os anúncios. Os dados do pagamento ficam com a loja e nós não os recebemos. O jogo guarda no aparelho só a informação de que os anúncios foram removidos.']), ('Permissões', ['O jogo não pede acesso a câmera, microfone, fotos, contatos nem localização.'])]),
+  "faq_kb": [('Onde fica salvo o meu progresso?', 'No seu celular. O Koi Blast! não tem conta: se você apagar o jogo, as fases e as carpas vão junto. Um backup do aparelho pode guardar uma cópia.'), ('Como apago meus dados?', 'No jogo, abra Ajustes e toque em Apagar meu progresso. Apagar o app também remove tudo do aparelho.'), ('Preciso ver anúncio para ganhar?', 'Não. Toda fase pode ser vencida sem ajuda. Os vídeos são opcionais e dão uma ajuda extra ou deixam continuar a partida.'), ('Comprei e os anúncios continuam. E agora?', 'Com internet, abra Ajustes, Remover anúncios e Restaurar compra, na mesma conta da loja em que você comprou. Se não resolver, escreva para nós. A cobrança e o reembolso são feitos pela App Store ou pelo Google Play.'), ('Como mudo o idioma?', 'Em Ajustes, escolha português, inglês ou espanhol.')],
+  "p_kb": ('O Koi Blast! não tem cadastro e não pede nome, idade, foto, contato nem localização. O que você faz no jogo fica no seu celular. O jogo é grátis e mostra anúncios do Google.', [('O que fica no aparelho', ['Fases, estrelas, carpas da coleção, partida em andamento e ajustes. Nada disso é enviado para nós.']), ('Anúncios', ['O jogo mostra anúncios do Google (AdMob): uma faixa durante a fase, um anúncio de tela cheia entre algumas fases e vídeos que você escolhe ver. O Google pode usar dados do aparelho, como o endereço IP e identificadores, para mostrar e medir anúncios. Onde a lei pede, o jogo pergunta antes, e você muda a escolha em Ajustes.', 'Os anúncios são limitados aos indicados para todas as idades.']), ('Compras', ['Uma compra única e opcional, feita pela loja do aparelho, tira os anúncios. Os dados do pagamento ficam com a loja e nós não os recebemos. O jogo guarda no aparelho só a informação de que os anúncios foram removidos.']), ('Permissões', ['O jogo não pede acesso a câmera, microfone, fotos, contatos nem localização.'])]),
 },
 "en": {
   "data_cr": 'Updated December 25, 2026.',
+  "breve_kb": 'Coming soon for iPhone and Android.',
   "data_kb": 'Updated December 26, 2026.',
   "espera": 'Wait for it…',
   "lagos": ['Cherry Blossoms', 'Autumn Pond', 'Firefly Night'],
@@ -421,11 +427,12 @@ KB = {
   "alt_lago": 'Playable koi pond. Use the arrow keys to choose a koi and Enter to send it.',
   "kb": "The koi swim free and never stop. Wait for the right moment, tap, and watch each one dash to its family's flower.",
   "alt_kb": ['Bamboo pond with koi of many colours', 'Cherry blossom pond with koi hidden in the deep', 'Autumn pond with koi asleep under lily pads', 'Collection of the koi living in the pond'],
-  "faq_kb": [('Where is my progress saved?', 'On your iPhone. Koi Blast! has no account: if you delete the game, your levels and koi go with it. An iPhone backup may keep a copy.'), ('How do I delete my data?', 'In the game, open Settings and tap Erase my progress. Deleting the app also removes everything from the device.'), ('Do I have to watch ads to win?', 'No. Every level can be won without help. Videos are optional: they give extra help or let you continue a round.'), ('How do I change the language?', 'In Settings, choose Portuguese, English or Spanish.')],
-  "p_kb": ('Koi Blast! has no sign-up and does not ask for your name, age, photos, contacts or location. What you do in the game stays on your iPhone. The game is free and shows Google ads.', [('What stays on the device', ['Levels, stars, koi in your collection, the round in progress and settings. None of it is sent to us.']), ('Ads', ['The game shows Google ads (AdMob): a banner during levels, a full-screen ad between some levels and videos you choose to watch. Google may use device data, such as the IP address and identifiers, to show and measure ads. Where the law requires it, the game asks first, and you can change your choice in Settings.', 'Ads are limited to those suitable for all ages.']), ('Purchases', ["A single optional purchase, made through your device's store, removes the ads. Payment details stay with the store and we do not receive them. The game keeps on the device only the fact that ads were removed."]), ('Permissions', ['The game does not ask for access to the camera, microphone, photos, contacts or location.'])]),
+  "faq_kb": [('Where is my progress saved?', 'On your phone. Koi Blast! has no account: if you delete the game, your levels and koi go with it. A device backup may keep a copy.'), ('How do I delete my data?', 'In the game, open Settings and tap Erase my progress. Deleting the app also removes everything from the device.'), ('Do I have to watch ads to win?', 'No. Every level can be won without help. Videos are optional: they give extra help or let you continue a round.'), ('I bought ad removal and still see ads. What now?', 'While online, open Settings, Remove ads and Restore purchase, using the same store account you bought with. If that does not work, write to us. Charges and refunds are handled by the App Store or Google Play.'), ('How do I change the language?', 'In Settings, choose Portuguese, English or Spanish.')],
+  "p_kb": ('Koi Blast! has no sign-up and does not ask for your name, age, photos, contacts or location. What you do in the game stays on your phone. The game is free and shows Google ads.', [('What stays on the device', ['Levels, stars, koi in your collection, the round in progress and settings. None of it is sent to us.']), ('Ads', ['The game shows Google ads (AdMob): a banner during levels, a full-screen ad between some levels and videos you choose to watch. Google may use device data, such as the IP address and identifiers, to show and measure ads. Where the law requires it, the game asks first, and you can change your choice in Settings.', 'Ads are limited to those suitable for all ages.']), ('Purchases', ["A single optional purchase, made through your device's store, removes the ads. Payment details stay with the store and we do not receive them. The game keeps on the device only the fact that ads were removed."]), ('Permissions', ['The game does not ask for access to the camera, microphone, photos, contacts or location.'])]),
 },
 "es": {
   "data_cr": 'Actualizada el 25 de diciembre de 2026.',
+  "breve_kb": 'Muy pronto para iPhone y Android.',
   "data_kb": 'Actualizada el 26 de diciembre de 2026.',
   "espera": 'Espera el momento…',
   "lagos": ['Cerezos', 'Estanque de Otoño', 'Noche de Luciérnagas'],
@@ -435,8 +442,8 @@ KB = {
   "alt_lago": 'Estanque de carpas para jugar. Usa las flechas para elegir una carpa y Enter para lanzarla.',
   "kb": 'Las carpas nadan sueltas y nunca paran. Espera el momento justo, toca y mira cómo cada una sale disparada hacia la flor de su familia.',
   "alt_kb": ['Estanque de bambú con carpas de varios colores', 'Estanque de cerezos con carpas escondidas en el fondo', 'Estanque de otoño con carpas dormidas bajo hojas', 'Colección de las carpas que viven en el estanque'],
-  "faq_kb": [('¿Dónde se guarda mi progreso?', 'En tu iPhone. Koi Blast! no tiene cuenta: si borras el juego, los niveles y las carpas se van con él. Una copia de seguridad del iPhone puede guardar una copia.'), ('¿Cómo borro mis datos?', 'En el juego, abre Ajustes y toca Borrar mi progreso. Borrar la app también elimina todo del dispositivo.'), ('¿Tengo que ver anuncios para ganar?', 'No. Todos los niveles se pueden ganar sin ayuda. Los videos son opcionales: dan ayuda extra o dejan continuar la partida.'), ('¿Cómo cambio el idioma?', 'En Ajustes, elige portugués, inglés o español.')],
-  "p_kb": ('Koi Blast! no tiene registro y no pide nombre, edad, fotos, contactos ni ubicación. Lo que haces en el juego se queda en tu iPhone. El juego es gratis y muestra anuncios de Google.', [('Qué se queda en el dispositivo', ['Niveles, estrellas, carpas de la colección, la partida en curso y los ajustes. Nada de eso se nos envía.']), ('Anuncios', ['El juego muestra anuncios de Google (AdMob): una franja durante el nivel, un anuncio a pantalla completa entre algunos niveles y videos que tú eliges ver. Google puede usar datos del dispositivo, como la dirección IP e identificadores, para mostrar y medir anuncios. Donde la ley lo exige, el juego pregunta antes, y puedes cambiar tu elección en Ajustes.', 'Los anuncios se limitan a los aptos para todas las edades.']), ('Compras', ['Una compra única y opcional, hecha en la tienda del dispositivo, quita los anuncios. Los datos de pago quedan en la tienda y nosotros no los recibimos. El juego guarda en el dispositivo solo el dato de que los anuncios se quitaron.']), ('Permisos', ['El juego no pide acceso a la cámara, el micrófono, las fotos, los contactos ni la ubicación.'])]),
+  "faq_kb": [('¿Dónde se guarda mi progreso?', 'En tu celular. Koi Blast! no tiene cuenta: si borras el juego, los niveles y las carpas se van con él. Una copia de seguridad del dispositivo puede guardar una copia.'), ('¿Cómo borro mis datos?', 'En el juego, abre Ajustes y toca Borrar mi progreso. Borrar la app también elimina todo del dispositivo.'), ('¿Tengo que ver anuncios para ganar?', 'No. Todos los niveles se pueden ganar sin ayuda. Los videos son opcionales: dan ayuda extra o dejan continuar la partida.'), ('Compré y siguen los anuncios. ¿Qué hago?', 'Con conexión, abre Ajustes, Quitar anuncios y Restaurar compra, con la misma cuenta de la tienda con la que compraste. Si no se resuelve, escríbenos. El cobro y el reembolso los gestiona la App Store o Google Play.'), ('¿Cómo cambio el idioma?', 'En Ajustes, elige portugués, inglés o español.')],
+  "p_kb": ('Koi Blast! no tiene registro y no pide nombre, edad, fotos, contactos ni ubicación. Lo que haces en el juego se queda en tu celular. El juego es gratis y muestra anuncios de Google.', [('Qué se queda en el dispositivo', ['Niveles, estrellas, carpas de la colección, la partida en curso y los ajustes. Nada de eso se nos envía.']), ('Anuncios', ['El juego muestra anuncios de Google (AdMob): una franja durante el nivel, un anuncio a pantalla completa entre algunos niveles y videos que tú eliges ver. Google puede usar datos del dispositivo, como la dirección IP e identificadores, para mostrar y medir anuncios. Donde la ley lo exige, el juego pregunta antes, y puedes cambiar tu elección en Ajustes.', 'Los anuncios se limitan a los aptos para todas las edades.']), ('Compras', ['Una compra única y opcional, hecha en la tienda del dispositivo, quita los anuncios. Los datos de pago quedan en la tienda y nosotros no los recibimos. El juego guarda en el dispositivo solo el dato de que los anuncios se quitaron.']), ('Permisos', ['El juego no pide acceso a la cámara, el micrófono, las fotos, los contactos ni la ubicación.'])]),
 },
 }
 for l in T: T[l].update(KB[l])
