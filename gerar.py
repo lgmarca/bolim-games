@@ -390,7 +390,9 @@ def privacidade(l, r, chave, icone, nome):
                          ("Se você usa o Backup do iCloud ou faz backup no computador,", "Se você usa o Backup do iCloud, o backup do Google ou faz backup no computador,"), ("na sua conta Apple ou", "na sua conta Apple, na sua conta Google ou"),
                          ("If you use iCloud Backup or back up", "If you use iCloud Backup, Google backup or back up"), ("in your Apple account or", "in your Apple account, in your Google account or"),
                          ("Si usas la copia en iCloud o en un ordenador,", "Si usas la copia en iCloud, la de Google o en un ordenador,"), ("en tu cuenta de Apple o", "en tu cuenta de Apple, en tu cuenta de Google o"),
-                         ("O jogo não pede nome,", "O jogo não é direcionado a crianças. Ele não pede nome,"), ("The game does not ask for name,", "The game is not directed at children. It does not ask for name,"), ("El juego no pide nombre,", "El juego no está dirigido a niños. No pide nombre,")):
+                         ("O jogo não pede nome,", "O jogo não é direcionado a crianças. Ele não pede nome,"), ("The game does not ask for name,", "The game is not directed at children. It does not ask for name,"), ("El juego no pide nombre,", "El juego no está dirigido a niños. No pide nombre,"),
+                         ("Os dados ficam no aparelho até você apagar.", "Seu progresso fica no aparelho até você apagar."), ("Data stays on the device until you delete it.", "Your progress stays on the device until you delete it."),
+                         ("Los datos quedan en el dispositivo hasta que los borres.", "Tu progreso queda en el dispositivo hasta que lo borres."), ("usa la opción de Ajustes para borrar tus datos,", "usa Ajustes y luego Borrar mi progreso,")):
             corpo = corpo.replace(de, para)
     return f"""<article class="pagina">
 {img(r, icone, '', 'class="icone"')}
