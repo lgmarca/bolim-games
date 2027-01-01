@@ -15,3 +15,5 @@ Página dos jogos, suporte e políticas de privacidade, em português (raiz), in
 - Quando um jogo sair na loja, trocar "Em breve para iPhone" pelo selo oficial da Apple com o link.
 
 © 2026 Bolim Games. Todos os direitos reservados. Fonte Inter sob a SIL Open Font License (`fonte/Inter-OFL.txt`).
+
+Neste PC, publicar com o login separado (o `~\.wrangler` está em outra conta): `cmd /c "set USERPROFILE=%USERPROFILE%\.cf-canalbolim&& npx wrangler@4.177.0 deploy"` (conta canalbolim@gmail.com).
