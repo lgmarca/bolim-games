@@ -6,7 +6,7 @@ from html import escape
 from PIL import Image
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-MAIL = "lgmarca@outlook.com.br"
+MAIL = "canalbolim@gmail.com"
 PAG = ["index", "suporte", "privacidade-cotton-rush", "privacidade-tidygo", "privacidade-koi-blast"]
 NOME = {"pt": "Português", "en": "English", "es": "Español"}
 EULA = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
@@ -59,12 +59,12 @@ T = {
     ("Como desligo som, vibração ou animações?", "Em Ajustes você desliga os efeitos, a música e a vibração, e reduz as animações."),
   ],
   "faq_tg": [
-    ("Onde fica salvo o meu progresso?", "No seu iPhone. O TidyGO! não tem conta: se você apagar o jogo, as fases concluídas vão junto. Um backup do iPhone pode guardar uma cópia."),
+    ("Onde fica salvo o meu progresso?", "No seu celular. O TidyGO! não tem conta: se você apagar o jogo, as fases concluídas vão junto. Um backup do aparelho pode guardar uma cópia."),
     ("Como apago meus dados?", "No jogo, abra Ajustes e toque em Apagar meus dados. Apagar o app também remove tudo do aparelho."),
     ("Não acho a última peça. O que faço?", "Aproxime a cena com dois dedos e procure atrás de objetos maiores, ou toque na lupa."),
     ("Como mudo o idioma?", "Em Ajustes, toque em Idioma. O jogo tem português e inglês."),
   ],
-  "pol": "Política de privacidade", "data": "Atualizada em 25 de dezembro de 2026.",
+  "pol": "Política de privacidade", "data": "Atualizada em 1º de janeiro de 2027.",
   "p_cr": ("O Cotton Rush não tem cadastro, não rastreia você e não coleta seus dados pessoais. O que você faz no jogo fica no seu aparelho.", [
     ("O que fica no aparelho", ["Fases, estrelas, moedas, vidas, itens, avatar escolhido e ajustes. Servem só para o jogo continuar de onde você parou.", "O iOS também pode entregar ao jogo relatórios técnicos de travamento e desempenho. Eles ficam guardados no aparelho e não são enviados para nós."]),
     ("Compras", ["As compras de moedas são feitas pela App Store. A Apple cuida do pagamento, e nós não recebemos seu cartão, seu nome nem seu endereço. O jogo recebe da Apple só a confirmação da compra, e nós vemos relatórios de vendas da App Store.", "Vale também a <a href=\"https://www.apple.com/br/legal/privacy/\">política de privacidade da Apple</a>."]),
@@ -72,11 +72,19 @@ T = {
     ("Anúncios e outras empresas", ["Esta versão não tem anúncios, ferramentas de análise nem código de outras empresas que receba seus dados. Não vendemos nem compartilhamos dados. Se isso mudar, esta política muda antes."]),
     ("No Android", ["A versão para Android está em teste. Ela guarda só as fases, as estrelas e as derrotas, não vende nada e não manda avisos. A única permissão que usa é a de vibrar.", "Se o backup do Google estiver ligado no aparelho, a cópia pode incluir o seu progresso. Ela fica na sua conta Google, e nós não temos acesso."]),
   ]),
-  "p_tg": ("O TidyGO! não tem cadastro, não rastreia você e não coleta seus dados pessoais. O que você faz no jogo fica no seu iPhone.", [
+  "p_tg": ("O TidyGO! é grátis e mostra anúncios do Google. Não pede cadastro, e o seu progresso fica no seu aparelho. A Bolim Games não recebe seus dados de jogo.", [
     ("O que fica no aparelho", ["Partida em andamento, estrelas e melhor tempo de cada fase, e ajustes, para o jogo continuar de onde você parou. Nada disso é enviado para nós."]),
     ("Permissões", ["O jogo não pede acesso a câmera, microfone, fotos, contatos nem localização."]),
+    ("Anúncios", ["Quem mostra os anúncios é o Google AdMob. Para mostrar e medir os anúncios e evitar fraude, o Google recebe dados do aparelho: endereço IP (que indica a região aproximada), identificadores do aparelho, o que acontece com o anúncio, uso do app, falhas e desempenho. O Google pode compartilhar esses dados com empresas que participam dos anúncios. Nós não recebemos esses dados com o seu nome."]),
+    ("Suas escolhas sobre anúncios", ["No iPhone, o jogo não pede para rastrear você em outros apps. No Android, você pode apagar ou trocar o identificador de publicidade nos ajustes do aparelho. Onde a lei pede, o jogo pergunta antes, e você muda a escolha em Ajustes, Escolhas de anúncio. Veja também a política do Google: <a href=\"https://policies.google.com/privacy\">https://policies.google.com/privacy</a>"]),
+    ("Vídeos com prêmio e compras", ["Os vídeos com prêmio são opcionais e só passam quando você pede. A única compra é a de remover os anúncios, e é opcional. Quem cobra é a loja de apps do seu aparelho; nós não recebemos seu nome nem os dados do cartão."]),
     ("Salvar com conta", ["Os botões do Game Center e do Google ainda não funcionam, e nada é enviado a eles. Quando funcionarem, o uso será opcional e esta política mudará antes."]),
-    ("Compras, anúncios e outras empresas", ["Esta versão não vende nada e não tem anúncios de verdade, ferramentas de análise nem código de outras empresas que receba seus dados. Não vendemos nem compartilhamos dados. Se isso mudar, esta política muda antes."]),
+    ("Backup do aparelho", ["Se você faz backup do aparelho, a cópia pode incluir os dados do jogo. Ela fica na sua conta ou no seu computador, e nós não temos acesso."]),
+    ("Por quanto tempo, e como apagar", ["Os dados do jogo ficam guardados até você apagar. Use Ajustes e depois Apagar meus dados: apaga do aparelho e da conta em que ele salvou. Se você só apagar o app, a cópia na sua conta continua lá. Cópias em backups precisam ser apagadas onde estiverem. A escolha sobre anúncios continua valendo, e os dados que o Google recebeu seguem os prazos da política dele. A permissão dada ao jogo no Google também pode ser retirada na sua conta Google."]),
+    ("Quando você escreve para nós", ["Se você mandar um e-mail, recebemos seu endereço e o que você escrever. Usamos só para responder e resolver o assunto. Para apagar a conversa, é só pedir pelo mesmo e-mail."]),
+    ("Este site", ["Este site não usa cookies nem ferramentas de análise. Se você ligar ou parar o movimento da página inicial, só essa escolha fica guardada no seu navegador. Ele fica hospedado na Cloudflare, com uma cópia no GitHub Pages. Essas empresas recebem o endereço IP de quem visita, para entregar as páginas e por segurança."]),
+    ("Crianças", ["O jogo não pede nome, idade, foto, contato nem localização, e não tem conversa entre jogadores. Pedimos ao Google só anúncios próprios para todas as idades. Responsáveis podem escrever para nós com qualquer dúvida."]),
+    ("Seus direitos e mudanças", ["Você pode perguntar sobre seus dados ou pedir que sejam apagados pelo e-mail abaixo. Quando esta política mudar, a versão nova fica nesta página, com a data no topo."]),
   ]),
   "p_fim": [
     ("Backup do iPhone", ["Se você usa o Backup do iCloud ou faz backup no computador, a cópia pode incluir os dados do jogo. Ela fica na sua conta Apple ou no seu computador, e nós não temos acesso."]),
@@ -124,7 +132,7 @@ T = {
     ("I can't find the last piece. What can I do?", "Zoom in with two fingers and look behind larger objects, or tap the magnifying glass."),
     ("How do I change the language?", "In Settings, tap Language. The game is available in Portuguese and English."),
   ],
-  "pol": "Privacy policy", "data": "Updated December 25, 2026.",
+  "pol": "Privacy policy", "data": "Updated January 1, 2027.",
   "p_cr": ("Cotton Rush has no sign-up, does not track you and does not collect your personal data. What you do in the game stays on your device.", [
     ("What stays on the device", ["Levels, stars, coins, lives, items, your chosen avatar and settings. They are used only so the game can continue where you left off.", "iOS may also give the game technical reports about crashes and performance. They are kept on the device and are not sent to us."]),
     ("Purchases", ["Coin purchases are made through the App Store. Apple handles the payment, and we do not receive your card, name or address. The game receives only the purchase confirmation from Apple, and we see App Store sales reports.", "<a href=\"https://www.apple.com/legal/privacy/\">Apple's privacy policy</a> also applies."]),
@@ -132,11 +140,19 @@ T = {
     ("Ads and other companies", ["This version has no ads, no analytics tools and no third-party code that receives your data. We do not sell or share data. If that changes, this policy will change first."]),
     ("On Android", ["The Android version is in testing. It keeps only your levels, stars and losses, sells nothing and sends no notifications. The only permission it uses is vibration.", "If Google backup is turned on, the copy may include your progress. It stays in your Google account, and we have no access to it."]),
   ]),
-  "p_tg": ("TidyGO! has no sign-up, does not track you and does not collect your personal data. What you do in the game stays on your iPhone.", [
+  "p_tg": ("TidyGO! is free and shows ads from Google. There is no sign-up, and your progress stays on your device. Bolim Games does not receive your game data.", [
     ("What stays on the device", ["Your current game, the stars and best time for each level, and your settings, so the game can continue where you left off. None of this is sent to us."]),
     ("Permissions", ["The game does not ask for access to the camera, microphone, photos, contacts or location."]),
+    ("Ads", ["Ads are shown by Google AdMob. To show and measure ads and prevent fraud, Google receives device data: the IP address (which shows your approximate region), device identifiers, what happens with the ad, app use, crashes and performance. Google may share this data with companies that take part in the ads. We do not receive this data with your name."]),
+    ("Your ad choices", ["On iPhone, the game does not ask to track you in other apps. On Android, you can delete or reset the advertising ID in the device settings. Where the law requires it, the game asks first, and you can change your choice in Settings, Ad choices. See also Google's policy: <a href=\"https://policies.google.com/privacy\">https://policies.google.com/privacy</a>"]),
+    ("Reward videos and purchases", ["Reward videos are optional and only play when you ask for them. The only purchase removes the ads, and it is optional. Your device's app store handles the payment; we do not receive your name or card details."]),
     ("Saving with an account", ["The Game Center and Google buttons do not work yet, and nothing is sent to them. When they do, using them will be optional and this policy will change first."]),
-    ("Purchases, ads and other companies", ["This version sells nothing and has no real ads, no analytics tools and no third-party code that receives your data. We do not sell or share data. If that changes, this policy will change first."]),
+    ("Device backup", ["If you back up your device, the copy may include the game's data. It stays in your account or on your computer, and we have no access to it."]),
+    ("How long, and how to delete", ["Game data is kept until you delete it. Use Settings, then Delete my data: it deletes from the device and from the account it saved to. If you only delete the app, the copy in your account stays there. Copies in backups must be deleted where they are stored. Your ad choice still applies, and data Google received follows the periods in its policy. You can also remove the game's access in your Google account."]),
+    ("When you write to us", ["If you send us an email, we receive your address and what you write. We use it only to reply and sort out the matter. To have the conversation deleted, just ask at the same address."]),
+    ("This website", ["This website uses no cookies or analytics tools. If you turn motion on or off on the home page, only that choice is saved in your browser. It is hosted on Cloudflare, with a copy on GitHub Pages. These companies receive visitors' IP addresses to deliver the pages and for security."]),
+    ("Children", ["The game does not ask for name, age, photo, contacts or location, and players cannot chat. We ask Google only for ads suitable for all ages. Parents and guardians can write to us with any question."]),
+    ("Your rights and changes", ["You can ask about your data or request its deletion at the email below. When this policy changes, the new version will be on this page, with the date at the top."]),
   ]),
   "p_fim": [
     ("iPhone backup", ["If you use iCloud Backup or back up to a computer, the copy may include the game's data. It stays in your Apple account or on your computer, and we have no access to it."]),
@@ -184,7 +200,7 @@ T = {
     ("No encuentro la última pieza. ¿Qué hago?", "Acerca la escena con dos dedos y busca detrás de los objetos grandes, o toca la lupa."),
     ("¿El juego está en español?", "Todavía no. Por ahora está en portugués e inglés."),
   ],
-  "pol": "Política de privacidad", "data": "Actualizada el 25 de diciembre de 2026.",
+  "pol": "Política de privacidad", "data": "Actualizada el 1 de enero de 2027.",
   "p_cr": ("Cotton Rush no tiene registro, no te rastrea y no recopila tus datos personales. Lo que haces en el juego se queda en tu dispositivo.", [
     ("Lo que queda en el dispositivo", ["Niveles, estrellas, monedas, vidas, objetos, avatar elegido y ajustes. Solo sirven para que el juego siga donde lo dejaste.", "iOS también puede entregar al juego informes técnicos de fallos y rendimiento. Se guardan en el dispositivo y no se nos envían."]),
     ("Compras", ["Las compras de monedas se hacen en la App Store. Apple gestiona el pago, y nosotros no recibimos tu tarjeta, tu nombre ni tu dirección. El juego recibe de Apple solo la confirmación de la compra, y nosotros vemos informes de ventas de la App Store.", "También se aplica la <a href=\"https://www.apple.com/es/legal/privacy/\">política de privacidad de Apple</a>."]),
@@ -192,11 +208,19 @@ T = {
     ("Anuncios y otras empresas", ["Esta versión no tiene anuncios, herramientas de analítica ni código de otras empresas que reciba tus datos. No vendemos ni compartimos datos. Si eso cambia, esta política cambiará antes."]),
     ("En Android", ["La versión para Android está en pruebas. Guarda solo los niveles, las estrellas y las derrotas, no vende nada y no envía avisos. El único permiso que usa es el de vibrar.", "Si la copia de seguridad de Google está activada, puede incluir tu progreso. Queda en tu cuenta de Google, y nosotros no tenemos acceso."]),
   ]),
-  "p_tg": ("TidyGO! no tiene registro, no te rastrea y no recopila tus datos personales. Lo que haces en el juego se queda en tu iPhone.", [
+  "p_tg": ("TidyGO! es gratis y muestra anuncios de Google. No pide registro, y tu progreso se queda en tu dispositivo. Bolim Games no recibe tus datos de juego.", [
     ("Lo que queda en el dispositivo", ["Partida en curso, estrellas y mejor tiempo de cada nivel, y ajustes, para que el juego siga donde lo dejaste. Nada de esto se nos envía."]),
     ("Permisos", ["El juego no pide acceso a la cámara, el micrófono, las fotos, los contactos ni la ubicación."]),
+    ("Anuncios", ["Los anuncios los muestra Google AdMob. Para mostrar y medir los anuncios y evitar fraudes, Google recibe datos del dispositivo: la dirección IP (que indica la región aproximada), identificadores del dispositivo, lo que ocurre con el anuncio, uso de la app, fallos y rendimiento. Google puede compartir estos datos con empresas que participan en los anuncios. Nosotros no recibimos estos datos con tu nombre."]),
+    ("Tus opciones sobre anuncios", ["En el iPhone, el juego no pide rastrearte en otras apps. En Android, puedes borrar o cambiar el identificador de publicidad en los ajustes del dispositivo. Donde la ley lo exige, el juego pregunta antes, y puedes cambiar tu elección en los ajustes del juego. Consulta también la política de Google: <a href=\"https://policies.google.com/privacy\">https://policies.google.com/privacy</a>"]),
+    ("Videos con premio y compras", ["Los videos con premio son opcionales y solo se ven cuando los pides. La única compra es la de quitar los anuncios, y es opcional. Cobra la tienda de apps de tu dispositivo; nosotros no recibimos tu nombre ni los datos de la tarjeta."]),
     ("Guardar con una cuenta", ["Los botones de Game Center y de Google todavía no funcionan, y no se les envía nada. Cuando funcionen, su uso será opcional y esta política cambiará antes."]),
-    ("Compras, anuncios y otras empresas", ["Esta versión no vende nada y no tiene anuncios reales, herramientas de analítica ni código de otras empresas que reciba tus datos. No vendemos ni compartimos datos. Si eso cambia, esta política cambiará antes."]),
+    ("Copia de seguridad del dispositivo", ["Si haces una copia de seguridad del dispositivo, puede incluir los datos del juego. Queda en tu cuenta o en tu ordenador, y nosotros no tenemos acceso."]),
+    ("Cuánto tiempo y cómo borrar", ["Los datos del juego se guardan hasta que los borres. En los ajustes del juego, usa la opción de borrar tus datos: los borra del dispositivo y de la cuenta en la que se guardaron. Si solo borras la app, la copia de tu cuenta sigue ahí. Las copias de seguridad deben borrarse donde estén. Tu elección sobre anuncios sigue vigente, y los datos que recibió Google siguen los plazos de su política. También puedes retirar el permiso del juego en tu cuenta de Google."]),
+    ("Cuando nos escribes", ["Si nos envías un correo, recibimos tu dirección y lo que escribas. Lo usamos solo para responder y resolver el asunto. Para borrar la conversación, pídelo en el mismo correo."]),
+    ("Este sitio", ["Este sitio no usa cookies ni herramientas de analítica. Si activas o paras el movimiento de la página de inicio, solo esa elección se guarda en tu navegador. Está alojado en Cloudflare, con una copia en GitHub Pages. Estas empresas reciben la dirección IP de quien lo visita, para entregar las páginas y por seguridad."]),
+    ("Niños", ["El juego no pide nombre, edad, foto, contactos ni ubicación, y no hay chat entre jugadores. Pedimos a Google solo anuncios aptos para todas las edades. Los responsables pueden escribirnos con cualquier duda."]),
+    ("Tus derechos y cambios", ["Puedes preguntar por tus datos o pedir que se borren en el correo de abajo. Cuando esta política cambie, la nueva versión estará en esta página, con la fecha arriba."]),
   ]),
   "p_fim": [
     ("Copia de seguridad del iPhone", ["Si usas la copia en iCloud o en un ordenador, puede incluir los datos del juego. Queda en tu cuenta de Apple o en tu ordenador, y nosotros no tenemos acceso."]),
@@ -215,8 +239,8 @@ def img(r, nome, alt, extra=""):
     return f'<img src="{r}img/{nome}.webp" width="{w}" height="{h}" alt="{escape(alt)}" {extra}>'
 
 
-def mail(t):
-    return f'<a class="correio" href="mailto:{MAIL}?subject={t["assunto"].replace(" ", "%20")}">{MAIL}</a>'
+def mail(t, jogo=""):
+    return f'<a class="correio" href="mailto:{MAIL}?subject={((f"[{jogo}] " if jogo else "") + t["assunto"]).replace(" ", "%20")}">{MAIL}</a>'
 
 
 def moldura(l, pag, titulo, corpo, r):
@@ -387,7 +411,7 @@ def suporte(l, r):
 def privacidade(l, r, chave, icone, nome):
     t = T[l]
     resumo, partes = t[chave]
-    corpo = "".join(f"<h2>{h}</h2>" + "".join(f"<p>{p}</p>" for p in ps) for h, ps in partes + t["p_fim"])
+    corpo = "".join(f"<h2>{h}</h2>" + "".join(f"<p>{p}</p>" for p in ps) for h, ps in partes + ([] if chave == "p_tg" else t["p_fim"]))
     if chave == "p_kb":   # o botão tem outro nome neste jogo
         for de, para in (("Apagar meus dados", "Apagar meu progresso"), ("Delete my data", "Erase my progress"),
                          ("Backup do iPhone", "Backup do aparelho"), ("iPhone backup", "Device backup"), ("Copia de seguridad del iPhone", "Copia de seguridad del dispositivo"),
@@ -404,16 +428,16 @@ def privacidade(l, r, chave, icone, nome):
 <p class="data">{t.get('data_' + chave[2:], t['data'])}</p>
 <p class="resumo">{resumo}</p>
 {corpo}
-<h2>{t['contato']}</h2><p>Bolim Games</p>{mail(t)}
+<h2>{t['contato']}</h2><p>Bolim Games</p>{mail(t, nome)}
 </article>"""
 
 
 # Koi Blast!: textos dos três idiomas
 KB = {
 "pt": {
-  "data_cr": 'Atualizada em 25 de dezembro de 2026.',
+  "data_cr": 'Atualizada em 1º de janeiro de 2027.',
   "breve_kb": 'Em breve para iPhone e Android.',
-  "data_kb": 'Atualizada em 26 de dezembro de 2026.',
+  "data_kb": 'Atualizada em 1º de janeiro de 2027.',
   "espera": 'Espere a hora certa…',
   "lagos": ['Cerejeiras', 'Lago do Outono', 'Noite de Vaga-lumes'],
   "lagos_p": '120 fases em seis lagos',
@@ -426,9 +450,9 @@ KB = {
   "p_kb": ('O Koi Blast! não tem cadastro e não pede nome, idade, foto, contato nem localização. Seu progresso fica no seu celular. O jogo é grátis e mostra anúncios do Google.', [('O que fica no aparelho', ['Fases, estrelas, carpas da coleção, partida em andamento e ajustes. Nada disso é enviado para nós.']), ('Anúncios', ['O jogo mostra anúncios do Google (AdMob): uma faixa durante a fase, um anúncio de tela cheia entre algumas fases e vídeos que você escolhe ver. Onde a lei pede, o jogo pergunta antes, e você muda a escolha em Ajustes.', f'Para mostrar e medir anúncios, fazer análises e evitar fraude, o Google recebe dados do aparelho: endereço IP (que indica a região aproximada), identificadores, como o ID de publicidade e o App Set ID do Android, interações com o jogo e com os anúncios, e dados de falhas e desempenho. O Google e os parceiros de anúncio dele também podem usar cookies ou web beacons. Veja <a href="{GOOGLE_DADOS}pt-BR">como o Google usa esses dados</a>.', 'No Android, você pode redefinir ou excluir o ID de publicidade nas configurações do aparelho, em Privacidade e depois Anúncios. O caminho pode mudar conforme o modelo.', 'Os anúncios são limitados aos indicados para todas as idades.']), ('Segurança e prazo dos dados de anúncio', [f'Não temos servidor que receba dados do jogo. No Android, os dados que o serviço de anúncios envia ao Google vão criptografados (TLS). O Google os guarda <a href="{GOOGLE_PRAZOS}pt-BR">pelos prazos dele</a>. Apagar o progresso ou o jogo não apaga o que o Google já recebeu.']), ('Compras', ['Uma compra única e opcional, feita pela loja do aparelho, tira os anúncios. Os dados do pagamento ficam com a loja e nós não os recebemos. O jogo guarda no aparelho só a informação de que os anúncios foram removidos.']), ('Permissões', ['O jogo não pede acesso a câmera, microfone, fotos, contatos nem localização.'])]),
 },
 "en": {
-  "data_cr": 'Updated December 25, 2026.',
+  "data_cr": 'Updated January 1, 2027.',
   "breve_kb": 'Coming soon for iPhone and Android.',
-  "data_kb": 'Updated December 26, 2026.',
+  "data_kb": 'Updated January 1, 2027.',
   "espera": 'Wait for it…',
   "lagos": ['Cherry Blossoms', 'Autumn Pond', 'Firefly Night'],
   "lagos_p": '120 levels across six ponds',
@@ -441,9 +465,9 @@ KB = {
   "p_kb": ('Koi Blast! has no sign-up and does not ask for your name, age, photos, contacts or location. Your progress stays on your phone. The game is free and shows Google ads.', [('What stays on the device', ['Levels, stars, koi in your collection, the round in progress and settings. None of it is sent to us.']), ('Ads', ['The game shows Google ads (AdMob): a banner during levels, a full-screen ad between some levels and videos you choose to watch. Where the law requires it, the game asks first, and you can change your choice in Settings.', f'To show and measure ads, run analytics and prevent fraud, Google receives device data: IP address (which indicates your approximate region), identifiers, such as the Android advertising ID and App Set ID, interactions with the game and the ads, and crash and performance data. Google and its ad partners may also use cookies or web beacons. See <a href="{GOOGLE_DADOS}en">how Google uses this data</a>.', 'On Android, you can reset or delete the advertising ID in the device settings, under Privacy, then Ads. The path may vary by model.', 'Ads are limited to those suitable for all ages.']), ('Security and retention of ad data', [f'We have no server that receives game data. On Android, the data the ad service sends to Google is encrypted in transit (TLS). Google keeps it for <a href="{GOOGLE_PRAZOS}en">its own retention periods</a>. Erasing your progress or deleting the game does not delete what Google has already received.']), ('Purchases', ["A single optional purchase, made through your device's store, removes the ads. Payment details stay with the store and we do not receive them. The game keeps on the device only the fact that ads were removed."]), ('Permissions', ['The game does not ask for access to the camera, microphone, photos, contacts or location.'])]),
 },
 "es": {
-  "data_cr": 'Actualizada el 25 de diciembre de 2026.',
+  "data_cr": 'Actualizada el 1 de enero de 2027.',
   "breve_kb": 'Muy pronto para iPhone y Android.',
-  "data_kb": 'Actualizada el 26 de diciembre de 2026.',
+  "data_kb": 'Actualizada el 1 de enero de 2027.',
   "espera": 'Espera el momento…',
   "lagos": ['Cerezos', 'Estanque de Otoño', 'Noche de Luciérnagas'],
   "lagos_p": '120 niveles en seis estanques',
