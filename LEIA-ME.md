@@ -17,3 +17,5 @@ Página dos jogos, suporte e políticas de privacidade, em português (raiz), in
 © 2026 Bolim Games. Todos os direitos reservados. Fonte Inter sob a SIL Open Font License (`fonte/Inter-OFL.txt`).
 
 Neste PC, publicar com o login separado (o `~\.wrangler` está em outra conta): `cmd /c "set USERPROFILE=%USERPROFILE%\.cf-canalbolim&& npx wrangler@4.177.0 deploy"` (conta canalbolim@gmail.com).
+
+Regra (regra do Lucas, 01/01/2027): cópia mais atual no OneDrive e versão no GitHub. Ao terminar: commit, push e `& "$env:OneDriveConsumer\Projetos\15_Bolim Games\salvar-copia.ps1" site`.
